@@ -1,0 +1,28 @@
+{
+  "automato1": {
+    "descricao": "AFN-lambda do exemplo A1",
+    "alfabeto": ["a", "b"],
+    "estados": ["Q0", "Q1", "Q2"],
+    "estados_finais": ["Q2"],
+    "estados_iniciais": ["Q0"],
+    "transicoes": [
+      ["Q0", "Q0", "a"],
+      ["Q0", "Q1", "a"],
+      ["Q1", "Q2", "b"],
+      ["Q1", "Q2", "&"]
+    ]
+  },
+  "automato2": {
+    "descricao": "AFD do exemplo A2",
+    "alfabeto": ["a", "b"],
+    "estados": ["B0", "B1"],
+    "estados_finais": ["B1"],
+    "estados_iniciais": ["B0"],
+    "transicoes": [
+      ["B0", "B0", "a"],
+      ["B0", "B1", "b"],
+      ["B1", "B0", "a"],
+      ["B1", "B1", "b"]
+    ]
+  }
+}

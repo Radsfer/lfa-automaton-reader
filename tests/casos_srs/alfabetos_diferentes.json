@@ -1,0 +1,84 @@
+{
+  "automato1": {
+    "alfabeto": [
+      "a",
+      "b"
+    ],
+    "estados": [
+      "Q0",
+      "Q1",
+      "Q2"
+    ],
+    "estados_finais": [
+      "Q2"
+    ],
+    "estados_iniciais": [
+      "Q0"
+    ],
+    "transicoes": [
+      [
+        "Q0",
+        "Q0",
+        "a"
+      ],
+      [
+        "Q0",
+        "Q0",
+        "b"
+      ],
+      [
+        "Q0",
+        "Q1",
+        "a"
+      ],
+      [
+        "Q1",
+        "Q2",
+        "b"
+      ],
+      [
+        "Q1",
+        "Q2",
+        "&"
+      ]
+    ]
+  },
+  "automato2": {
+    "alfabeto": [
+      "b",
+      "c"
+    ],
+    "estados": [
+      "C0",
+      "C1"
+    ],
+    "estados_finais": [
+      "C1"
+    ],
+    "estados_iniciais": [
+      "C0"
+    ],
+    "transicoes": [
+      [
+        "C0",
+        "C0",
+        "c"
+      ],
+      [
+        "C0",
+        "C1",
+        "b"
+      ],
+      [
+        "C1",
+        "C0",
+        "c"
+      ],
+      [
+        "C1",
+        "C1",
+        "b"
+      ]
+    ]
+  }
+}

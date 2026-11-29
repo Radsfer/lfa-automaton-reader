@@ -1,0 +1,7 @@
+{
+  "alfabeto": ["a", "b",],
+  "estados": ["Q1"],
+  "estadosI": ["Q1"],
+  "estadosF": [],
+  "transicoes": []
+}

@@ -1,0 +1,49 @@
+{
+  "alfabeto": [
+    "a",
+    "b"
+  ],
+  "estados": [
+    "Q1",
+    "Q2",
+    "QF"
+  ],
+  "estadosF": [
+    "QF"
+  ],
+  "estadosI": [
+    "Q1"
+  ],
+  "transicoes": [
+    {
+      "origem": "Q1",
+      "destino": "Q1",
+      "simbolo": "a"
+    },
+    {
+      "origem": "Q1",
+      "destino": "Q2",
+      "simbolo": "b"
+    },
+    {
+      "origem": "Q2",
+      "destino": "QF",
+      "simbolo": "a"
+    },
+    {
+      "origem": "Q2",
+      "destino": "Q2",
+      "simbolo": "a"
+    },
+    {
+      "origem": "QF",
+      "destino": "QF",
+      "simbolo": "a"
+    },
+    {
+      "origem": "QF",
+      "destino": "QF",
+      "simbolo": "b"
+    }
+  ]
+}

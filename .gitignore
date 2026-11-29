@@ -1,0 +1,18 @@
+# Build
+src/*.o
+src/automatos
+src/automatos_asan
+src/automatos_asan.dSYM/
+tests/testar_leitor
+tests/__pycache__/
+__pycache__/
+
+# Saídas
+resultado.json
+resultado_*.json
+resultado.txt
+af_exportado.json
+af_exportado.txt
+
+# macOS
+.DS_Store
