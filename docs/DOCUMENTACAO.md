@@ -1,6 +1,6 @@
 # Documentação técnica — Manipulador de Autômatos Finitos em C
 
-Esta documentação descreve a implementação da pasta `entrega_c/`: arquitetura,
+Esta documentação descreve a implementação deste projeto: arquitetura,
 estruturas de dados, fluxo de execução, parser, operações, exportação,
 interfaces, tratamento de erros, portabilidade e rastreabilidade dos
 requisitos. Os algoritmos estão detalhados em
@@ -417,7 +417,6 @@ das mensagens.
 - **Testes finitos**: as linguagens são comparadas até um limite de palavras
   e, para AFDs de referência, por isomorfismo; não é uma prova formal para
   toda entrada possível.
-- **COBOL**: o SRS foi atualizado para C; COBOL não faz parte desta entrega.
 
 ## 13. Documentos relacionados
 

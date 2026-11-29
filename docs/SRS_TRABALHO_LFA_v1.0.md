@@ -168,7 +168,7 @@ Sequência de operações: validar (FUNC-002) antes de qualquer operação; conv
 TBD-009.
 
 ### 3.4 Requisitos de Desempenho
-TBD-008. Valores numéricos serão definidos após medição com a implementação de referência.
+TBD-008. Valores numéricos serão definidos após medição.
 
 ### 3.5 Requisitos Lógicos de Banco de Dados
 Não aplicável.

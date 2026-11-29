@@ -5,15 +5,10 @@ Linguagens Formais e Autômatos. O programa lê um ou dois autômatos em JSON,
 executa as 9 operações do enunciado, testa palavras, exporta os AFs em TXT
 e grava os resultados de operação em JSON.
 
-Esta pasta é a **entrega independente**: código, exemplos, testes, fixtures e
-documentação estão todos aqui. Ela não depende de bibliotecas de terceiros.
-
 ## Integrantes
 
 - Luiza Magalhães Miranda
 - Rafael Adolfo Silva Ferreira
-
-Repositório de entrega: `git@github.com:Radsfer/lfa-automaton-reader.git`
 
 ## Sumário
 
@@ -36,7 +31,6 @@ Repositório de entrega: `git@github.com:Radsfer/lfa-automaton-reader.git`
 - nenhuma biblioteca externa: só a libc/POSIX (`getcwd`, `access`, `unistd.h`).
 
 ```bash
-cd lfa-automaton-reader
 make
 ```
 
@@ -332,7 +326,7 @@ A matriz completa de casos está em [`docs/TESTES.md`](docs/TESTES.md).
 ## Estrutura da pasta
 
 ```text
-lfa-automaton-reader/
+.
 ├── Makefile
 ├── README.md
 ├── automatos/                 exemplos de entrada

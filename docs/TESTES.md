@@ -1,13 +1,12 @@
 # Casos e resultados dos testes
 
-Este documento lista a suíte da pasta `entrega_c/`, os casos cobertos, os
+Este documento lista a suíte deste projeto, os casos cobertos, os
 fixtures e os resultados esperados. A fonte de verdade continua sendo o código
 em `tests/`; aqui está o mapa completo.
 
 ## 1. Como rodar
 
 ```bash
-cd lfa-automaton-reader
 make test
 ```
 
