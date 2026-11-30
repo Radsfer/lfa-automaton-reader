@@ -108,6 +108,8 @@ erro utf16.json "UTF-16"
 erro_srs bad_state.json "Q9"
 erro_srs bad_symbol.json "não pertence ao alfabeto"
 erro_srs no_a1.json "automato1"
+erro alfabeto_lambda.json "reservado"
+erro chave_duplicada.json "duplicada"
 ok_srs empty_a2.json
 
 echo

@@ -68,7 +68,7 @@ Funcionalidade: Suíte de testes
 ### Casos de Teste Associados
 | ID do Teste | Descrição | Resultado Esperado |
 |-------------|-----------|--------------------|
-| TEST-DES-002 | Execução de `make test` | A suíte de testes automatizados passa (227/227 no C). |
+| TEST-DES-002 | Execução de `make test` | A suíte de testes automatizados passa (229/229 no C). |
 
 ---
 

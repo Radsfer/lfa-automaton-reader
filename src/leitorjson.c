@@ -30,6 +30,7 @@ typedef struct {
     StrVec finals;
     RawTransVec transitions;
     char *description;
+    bool has_description;
     bool has_alphabet;
     bool has_states;
     bool has_initials;
@@ -94,6 +95,7 @@ static void raw_auto_init(RawAutomaton *a) {
     strvec_init(&a->finals);
     raw_transvec_init(&a->transitions);
     a->description = NULL;
+    a->has_description = false;
     a->has_alphabet = a->has_states = a->has_initials = false;
     a->has_finals = a->has_transitions = false;
 }
@@ -667,6 +669,7 @@ static bool parse_transition_array(Scanner *s, RawTransVec *out) {
 static bool parse_transition_object(Scanner *s, RawTransVec *out) {
     char *key, *val;
     char *origem = NULL, *destino = NULL, *simbolo = NULL;
+    bool viu_origem = false, viu_destino = false, viu_simbolo = false;
     RawTrans *rt;
 
     scan_skip_ws(s);
@@ -688,12 +691,33 @@ static bool parse_transition_object(Scanner *s, RawTransVec *out) {
                 goto fail;
             }
             if (strcmp(key, "origem") == 0) {
+                if (viu_origem) {
+                    scan_fail(s, "chave \"origem\" duplicada na transição");
+                    free(key);
+                    free(val);
+                    goto fail;
+                }
+                viu_origem = true;
                 free(origem);
                 origem = val;
             } else if (strcmp(key, "destino") == 0) {
+                if (viu_destino) {
+                    scan_fail(s, "chave \"destino\" duplicada na transição");
+                    free(key);
+                    free(val);
+                    goto fail;
+                }
+                viu_destino = true;
                 free(destino);
                 destino = val;
             } else if (strcmp(key, "simbolo") == 0) {
+                if (viu_simbolo) {
+                    scan_fail(s, "chave \"simbolo\" duplicada na transição");
+                    free(key);
+                    free(val);
+                    goto fail;
+                }
+                viu_simbolo = true;
                 free(simbolo);
                 simbolo = val;
             } else {
@@ -769,33 +793,58 @@ static bool process_automaton_field(Scanner *s, const char *key,
     *recognized = true;
     if (strcmp(key, "descricao") == 0) {
         char *desc;
+        if (a->has_description) {
+            scan_fail(s, "chave \"descricao\" duplicada");
+            return false;
+        }
         if (!parse_string(s, &desc))
             return false;
+        a->has_description = true;
         free(a->description);
         a->description = desc;
         return true;
     }
     if (strcmp(key, "alfabeto") == 0 || strcmp(key, "alfabet0") == 0) {
+        if (a->has_alphabet) {
+            scan_fail(s, "chave \"%s\" duplicada", key);
+            return false;
+        }
         strvec_clear(&a->alphabet);
         a->has_alphabet = true;
         return parse_string_array(s, &a->alphabet, key);
     }
     if (strcmp(key, "estados") == 0) {
+        if (a->has_states) {
+            scan_fail(s, "chave \"estados\" duplicada");
+            return false;
+        }
         strvec_clear(&a->states);
         a->has_states = true;
         return parse_string_array(s, &a->states, key);
     }
     if (strcmp(key, "estadosI") == 0 || strcmp(key, "estados_iniciais") == 0) {
+        if (a->has_initials) {
+            scan_fail(s, "chave \"%s\" duplicada", key);
+            return false;
+        }
         strvec_clear(&a->initials);
         a->has_initials = true;
         return parse_string_array(s, &a->initials, key);
     }
     if (strcmp(key, "estadosF") == 0 || strcmp(key, "estados_finais") == 0) {
+        if (a->has_finals) {
+            scan_fail(s, "chave \"%s\" duplicada", key);
+            return false;
+        }
         strvec_clear(&a->finals);
         a->has_finals = true;
         return parse_string_array(s, &a->finals, key);
     }
     if (strcmp(key, "transicoes") == 0) {
+        if (a->has_transitions) {
+            scan_fail(s, "chave \"transicoes\" duplicada");
+            return false;
+        }
         a->has_transitions = true;
         return parse_transitions(s, &a->transitions);
     }
@@ -858,12 +907,22 @@ static bool parse_document(Scanner *s, RawDoc *doc) {
             return false;
         }
         if (strcmp(key, "automato1") == 0) {
+            if (doc->seen_a1) {
+                scan_fail(s, "chave \"automato1\" duplicada");
+                free(key);
+                return false;
+            }
             free(key);
             raw_auto_free(&doc->a1);
             if (!parse_automaton_object(s, &doc->a1))
                 return false;
             doc->seen_a1 = true;
         } else if (strcmp(key, "automato2") == 0) {
+            if (doc->seen_a2) {
+                scan_fail(s, "chave \"automato2\" duplicada");
+                free(key);
+                return false;
+            }
             free(key);
             raw_auto_free(&doc->a2);
             if (!parse_automaton_object(s, &doc->a2))
@@ -942,6 +1001,13 @@ static bool build_automaton(const RawAutomaton *raw, const char *ctx,
             set_error(err, errlen,
                       "%s: alfabeto: o símbolo na posição %zu está vazio",
                       ctx, i + 1);
+            free(s);
+            return false;
+        }
+        if (epsilon_is(s)) {
+            set_error(err, errlen,
+                      "%s: alfabeto: o símbolo \"%s\" é reservado para lambda e não pode pertencer ao alfabeto",
+                      ctx, s);
             free(s);
             return false;
         }

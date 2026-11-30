@@ -151,7 +151,7 @@ Os requisitos estão na seção 3 e em fichas individuais em `docs/requisitos/`;
 | ID | Requisito |
 |----|-----------|
 | REQ-FUNC-001 | O sistema deve ler um arquivo JSON contendo o objeto "automato1" e, opcionalmente, o objeto "automato2", cada um com os campos "alfabeto", "estados", "estados_finais", "estados_iniciais" e "transicoes" e, opcionalmente, "descricao". |
-| REQ-FUNC-002 | O sistema deve rejeitar, com mensagem de erro que identifique o campo e o valor inválidos, todo autômato em que: (a) um estado final ou inicial não pertença a "estados"; (b) uma transição referencie estado inexistente; (c) o símbolo de uma transição não pertença ao alfabeto nem seja "λ". |
+| REQ-FUNC-002 | O sistema deve rejeitar, com mensagem de erro que identifique o campo e o valor inválidos, todo autômato em que: (a) um estado final ou inicial não pertença a "estados"; (b) uma transição referencie estado inexistente; (c) o símbolo de uma transição não pertença ao alfabeto nem seja "λ"; (d) o alfabeto contenha "λ" ou um alias reservado; (e) haja chave duplicada no documento, no autômato ou na transição. |
 | REQ-FUNC-003 | O sistema deve converter um AFN com N estados iniciais (N ≥ 2) em um AFN-lambda equivalente com exatamente um estado inicial, adicionando um novo estado inicial com transições "λ" para cada estado inicial original. |
 | REQ-FUNC-004 | O sistema deve converter um AFN-lambda em um AFN equivalente sem transições "λ", calculando o fecho-lambda de cada estado e ajustando transições e estados finais. Se não houver transições λ, deve devolver um AFN equivalente ao de entrada. |
 | REQ-FUNC-005 | O sistema deve converter um AFN em um AFD equivalente pela construção de subconjuntos, gerando somente os estados alcançáveis a partir do estado inicial. |
@@ -199,7 +199,7 @@ Formato de entrada e saída conforme [REF-001] (REQ-FUNC-001 e REQ-FUNC-012). Pr
 | Requisito | Método | Critério de aceitação |
 |-----------|--------|-----------------------|
 | REQ-FUNC-001 | Teste | o sistema carrega 3 estados, 2 símbolos, 1 estado inicial, 1 estado final e 5 transições |
-| REQ-FUNC-002 | Teste | o sistema encerra com erro citando "transicoes" e "Q9" e não executa a operação |
+| REQ-FUNC-002 | Teste | o sistema encerra com erro citando "transicoes" e "Q9" e não executa a operação; também rejeita λ no alfabeto e chave duplicada |
 | REQ-FUNC-003 | Teste, Inspeção / Revisão | o AFN-lambda resultante tem 1 estado inicial com transições "λ" para Q0 e Q1 e reconhece a mesma linguagem |
 | REQ-FUNC-004 | Teste | o AFN resultante não contém transições "λ", Q1 é estado final e as palavras "a", "ba" e "ab" são aceitas; sem λ na entrada, a saída é equivalente à entrada |
 | REQ-FUNC-005 | Teste | cada par (estado, símbolo) do AFD possui no máximo uma transição e a linguagem reconhecida é a mesma |
@@ -214,7 +214,7 @@ Formato de entrada e saída conforme [REF-001] (REQ-FUNC-001 e REQ-FUNC-012). Pr
 | REQ-FUNC-014 | Teste, Inspeção / Revisão | o arquivo exportado é TXT; com dois AFs, “somente atual” contém uma seção e “originais + resultado” contém as três seções; com um AF, uma seção; lista os cinco campos |
 | REQ-FUNC-015 | Teste | um autômato com `descricao` carrega e opera normalmente; o resultado (console/TXT) imprime o texto e a exportação TXT o preserva; o JSON de operação mantém os cinco campos |
 | REQ-DES-001 | Inspeção / Revisão | as operações do trabalho são executadas por um programa C |
-| REQ-DES-002 | Inspeção / Revisão, Teste | a suíte de testes automatizados passa (227/227 no C) |
+| REQ-DES-002 | Inspeção / Revisão, Teste | a suíte de testes automatizados passa (229/229 no C) |
 | REQ-CONF-001 | Inspeção / Revisão | a submissão ocorre em até 29/11/2026 às 23h59 |
 
 Autômato de referência para os testes: A1 do quadro. Ele aceita as palavras terminadas em "a" ou em "ab".

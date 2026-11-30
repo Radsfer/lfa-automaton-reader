@@ -21,11 +21,12 @@
 ## Descrição
 
 ### Texto do Requisito
-> O sistema deve rejeitar, com mensagem de erro que identifique o campo e o valor inválidos, todo autômato em que: (a) um estado final ou inicial não pertença a "estados"; (b) uma transição referencie estado inexistente; (c) o símbolo de uma transição não pertença ao alfabeto nem seja "λ".
+> O sistema deve rejeitar, com mensagem de erro que identifique o campo e o valor inválidos, todo autômato em que: (a) um estado final ou inicial não pertença a "estados"; (b) uma transição referencie estado inexistente; (c) o símbolo de uma transição não pertença ao alfabeto nem seja "λ"; (d) o alfabeto contenha "λ" ou um alias reservado; (e) haja chave duplicada no documento, no autômato ou na transição.
 
 ### Condições de Aplicação
 - O autômato foi lido pelo parser.
 - A validação ocorre antes de qualquer operação.
+- O alfabeto não contém λ/alias e não há chaves duplicadas conhecidas.
 - A mensagem identifica campo e valor inválidos.
 
 ---
@@ -69,7 +70,7 @@ Funcionalidade: Validação da entrada
 ### Casos de Teste Associados
 | ID do Teste | Descrição | Resultado Esperado |
 |-------------|-----------|--------------------|
-| TEST-FUNC-002 | Autômato com estado inexistente | O sistema encerra com erro citando "transicoes" e "Q9" e não executa a operação. |
+| TEST-FUNC-002 | Autômato com estado inexistente, λ no alfabeto ou chave duplicada | O sistema encerra com erro citando "transicoes"/"Q9", "reservado" ou "duplicada", conforme o caso, e não executa a operação. |
 
 ---
 

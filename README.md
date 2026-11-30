@@ -232,6 +232,8 @@ O formato principal é o do SRS:
 - `automato2` é opcional nas operações 1–5 e 9; obrigatório nas 6–8.
   `"automato2": {}` é tratado como ausente.
 - O lambda é `λ`; também são aceitos `&`, `ε`, `epsilon`, `eps` e `lambda` como aliases de entrada.
+- `λ`/aliases são reservados: não podem aparecer em `alfabeto`.
+- Chaves duplicadas conhecidas (no documento, no autômato ou na transição) são recusadas.
 - O parser aceita os aliases `estadosI`/`estadosF`, `alfabet0`, o formato
   plano/legado e transições em objeto (`{"origem": ..., "destino": ...,
   "simbolo": ...}`), além do array.
@@ -367,11 +369,11 @@ A suíte é independente e usa os fixtures locais:
 
 | Camada | Verificações |
 |---|---|
-| Parser (`testar_leitor.c`) | **39** casos |
+| Parser (`testar_leitor.c`) | **41** casos |
 | Operações (`test_srs.py`) | **107** |
 | Autômatos do ano passado (`test_ano_passado.py`) | **42** |
 | Extras do C (`test_c_extras.py`) | **39** |
-| **Total** | **227** |
+| **Total** | **229** |
 
 A camada de operações compara a **linguagem** do autômato resultante com a
 esperada para todas as palavras até um limite, além de determinismo,
@@ -388,7 +390,7 @@ Resultado esperado:
 Todos os 107 testes passaram.
 Todos os 42 testes passaram.
 Todos os 39 testes extras do C passaram.
-Testes de leitura: 39/39 OK.
+Testes de leitura: 41/41 OK.
 ```
 
 A suíte foi executada no macOS (normal e ASan/UBSan), Debian 12 + gcc,

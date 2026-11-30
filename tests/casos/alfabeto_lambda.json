@@ -1,0 +1,9 @@
+{
+  "automato1": {
+    "alfabeto": ["λ", "a"],
+    "estados": ["Q0"],
+    "estados_iniciais": ["Q0"],
+    "estados_finais": [],
+    "transicoes": []
+  }
+}

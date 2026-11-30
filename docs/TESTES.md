@@ -14,7 +14,7 @@ O alvo `make test`:
 
 1. compila `src/automatos`;
 2. compila `tests/testar_leitor.c`;
-3. roda os 39 casos de leitura;
+3. roda os 41 casos de leitura;
 4. roda `tests/test_srs.py` (107 verificações) com `AUTOMATOS_BIN` apontando
    para o binário C;
 5. roda `tests/test_ano_passado.py` (42 verificações) com os fixtures locais;
@@ -29,7 +29,7 @@ Todos os 39 testes extras do C passaram.
 Testes de leitura: 39/39 OK.
 ```
 
-Total: **39 + 107 + 42 + 39 = 227**.
+Total: **41 + 107 + 42 + 39 = 229**.
 
 ## 2. Camada 1 — parser (`testar_leitor.c`)
 
@@ -186,6 +186,8 @@ subconjunto.
 - JSON com quebras/indentação estranhas: lê e opera;
 - operação 1 com 1 inicial: erro controlado;
 - operação 2 em AFN sem λ: identidade (cópia equivalente);
+- `λ`/alias no alfabeto: erro de símbolo reservado;
+- chave duplicada: erro citando a chave;
 - operação 3 em AFN-λ: erro controlado;
 - operação 6 sem `automato2`: erro citando `automato2`.
 
@@ -199,11 +201,11 @@ subconjunto.
 
 | Ambiente | Resultado |
 |---|---|
-| macOS — build normal | 227/227 |
-| macOS — ASan + UBSan | 227/227, sem erros/leaks |
-| Debian 12 + gcc | 227/227 |
-| Ubuntu 24.04 + gcc | 227/227 |
-| Linux Mint 22.1 + gcc | 227/227 |
+| macOS — build normal | 229/229 |
+| macOS — ASan + UBSan | 229/229, sem erros/leaks |
+| Debian 12 + gcc | 229/229 |
+| Ubuntu 24.04 + gcc | 229/229 |
+| Linux Mint 22.1 + gcc | 229/229 |
 
 Comandos:
 

@@ -184,6 +184,8 @@ Isso permite nomes/símbolos como `ε`, `"q,0"` e `","`.
 - estado inicial/final existente em `estados`;
 - origem e destino de cada transição existentes;
 - símbolo da transição no alfabeto, ou lambda (`λ`; `&`, `ε`, `epsilon`, `eps` e `lambda` são aliases);
+- lambda/aliases são reservados e não podem estar em `alfabeto`;
+- chaves duplicadas conhecidas são recusadas;
 - pelo menos um estado inicial;
 - estados/símbolos não vazios;
 - limites de memória do sistema (sem limite fixo de estados).
@@ -388,7 +390,7 @@ das mensagens.
 
 | Requisito | Implementação | Verificação |
 |---|---|---|
-| REQ-FUNC-001 (ler JSON) | `leitorjson.c` / `build_automaton` | `testar_leitor` (39 casos), `test_srs.py` |
+| REQ-FUNC-001 (ler JSON) | `leitorjson.c` / `build_automaton` | `testar_leitor` (41 casos), `test_srs.py` |
 | REQ-FUNC-002 (validar) | `build_automaton`, `automaton_validate` | `bad_state`, `bad_symbol`, `test_srs.py` |
 | REQ-FUNC-003 (multi → λ) | `automato_multi_para_afne` | `test_srs.py` op1 |
 | REQ-FUNC-004 (λ → AFN) | `automato_afne_para_afn` | `test_srs.py` op2 |
@@ -404,7 +406,7 @@ das mensagens.
 | REQ-FUNC-014 (exportar AFs em TXT) | `salvar_automata_txt`, `E`, `-e` | `test_c_extras.py` exportação TXT |
 | REQ-FUNC-015 (`descricao`) | parser + `Automaton.description` + `automaton_print` + TXT | `descricao.json`, `test_c_extras.py` |
 | REQ-DES-001 (C) | todo o projeto | build/testes |
-| REQ-DES-002 (suíte de testes) | testes automatizados do projeto | 227 verificações do C |
+| REQ-DES-002 (suíte de testes) | testes automatizados do projeto | 229 verificações do C |
 | REQ-CONF-001 (prazo) | — | entrega |
 
 ## 12. Limitações e decisões
