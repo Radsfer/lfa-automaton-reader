@@ -21,12 +21,13 @@
 ## Descrição
 
 ### Texto do Requisito
-> O sistema deve informar, para cada palavra fornecida, se ela é aceita ou rejeitada pelo autômato indicado, incluindo a palavra vazia.
+> O sistema deve informar, para cada palavra fornecida, se ela é aceita ou rejeitada pelo autômato indicado, incluindo a palavra vazia. Com dois autômatos carregados, o menu deve permitir escolher entre o automato1 atual/resultado, o automato2 original e o automato1 original.
 
 ### Condições de Aplicação
 - Há um autômato carregado.
 - A palavra é fornecida pelo terminal ou por TXT.
 - A palavra vazia é representada por λ ou <vazio>.
+- Com dois autômatos, a escolha do autômato é feita antes do modo de teste.
 
 ---
 
@@ -69,7 +70,7 @@ Funcionalidade: Teste de palavras
 ### Casos de Teste Associados
 | ID do Teste | Descrição | Resultado Esperado |
 |-------------|-----------|--------------------|
-| TEST-FUNC-007 | Teste de palavra vazia e palavras não vazias | O sistema responde aceita, aceita, rejeitada e rejeitada para as palavras previstas. |
+| TEST-FUNC-007 | Teste de palavra vazia e palavras não vazias | O sistema responde aceita, aceita, rejeitada e rejeitada para as palavras previstas; com dois autômatos, testa a opção escolhida. |
 
 ---
 

@@ -255,6 +255,18 @@ UTF-8 e recusa UTF-16/32. `ε` é apenas alias de transição lambda na entrada;
 não é marcador de palavra vazia. A vírgula é caractere literal, não separador;
 o número exibido é a linha física.
 
+Com dois autômatos carregados, a opção 5 do menu pergunta qual usar:
+
+```text
+1 - automato1 atual/resultado
+2 - automato2 original
+3 - automato1 original
+```
+
+A opção 3 usa a cópia do automato1 guardada no carregamento; depois de uma
+operação, ela continua sendo o autômato de entrada, enquanto a opção 1 é o
+resultado.
+
 ## 7. Gravação e exportação
 
 ### 7.1 Resultado de operação

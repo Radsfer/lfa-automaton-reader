@@ -156,7 +156,7 @@ Os requisitos estão na seção 3 e em fichas individuais em `docs/requisitos/`;
 | REQ-FUNC-004 | O sistema deve converter um AFN-lambda em um AFN equivalente sem transições "λ", calculando o fecho-lambda de cada estado e ajustando transições e estados finais. Se não houver transições λ, deve devolver um AFN equivalente ao de entrada. |
 | REQ-FUNC-005 | O sistema deve converter um AFN em um AFD equivalente pela construção de subconjuntos, gerando somente os estados alcançáveis a partir do estado inicial. |
 | REQ-FUNC-006 | O sistema deve produzir, a partir de um AFD, o AFD equivalente com o menor número possível de estados, removendo estados inalcançáveis e unindo estados equivalentes. |
-| REQ-FUNC-007 | O sistema deve informar, para cada palavra fornecida, se ela é aceita ou rejeitada pelo autômato indicado, incluindo a palavra vazia. |
+| REQ-FUNC-007 | O sistema deve informar, para cada palavra fornecida, se ela é aceita ou rejeitada pelo autômato indicado, incluindo a palavra vazia. Com dois autômatos carregados, o menu deve permitir escolher entre o automato1 atual/resultado, o automato2 original e o automato1 original. |
 | REQ-FUNC-008 | O sistema deve gerar um AFD que reconheça a união das linguagens de dois AFDs ("automato1" e "automato2"). |
 | REQ-FUNC-009 | O sistema deve gerar um AFD que reconheça a interseção das linguagens de dois AFDs. |
 | REQ-FUNC-010 | O sistema deve gerar um AFD que reconheça a diferença L1 − L2 entre as linguagens de dois AFDs, na ordem "automato1" menos "automato2". |
@@ -204,7 +204,7 @@ Formato de entrada e saída conforme [REF-001] (REQ-FUNC-001 e REQ-FUNC-012). Pr
 | REQ-FUNC-004 | Teste | o AFN resultante não contém transições "λ", Q1 é estado final e as palavras "a", "ba" e "ab" são aceitas; sem λ na entrada, a saída é equivalente à entrada |
 | REQ-FUNC-005 | Teste | cada par (estado, símbolo) do AFD possui no máximo uma transição e a linguagem reconhecida é a mesma |
 | REQ-FUNC-006 | Teste, Análise | os estados equivalentes são unidos e o número de estados diminui sem alterar a linguagem |
-| REQ-FUNC-007 | Teste, Demonstração | o sistema responde aceita, aceita, rejeitada e rejeitada, respectivamente |
+| REQ-FUNC-007 | Teste, Demonstração | o sistema responde aceita, aceita, rejeitada e rejeitada, respectivamente; com dois autômatos, testa a opção escolhida (atual/resultado, automato2 ou automato1 original) |
 | REQ-FUNC-008 | Teste | uma palavra é aceita pelo resultado se, e somente se, for aceita por L1 ou por L2 |
 | REQ-FUNC-009 | Teste | uma palavra é aceita pelo resultado se, e somente se, for aceita por L1 e por L2 |
 | REQ-FUNC-010 | Teste | uma palavra é aceita pelo resultado se, e somente se, for aceita por L1 e rejeitada por L2 |
