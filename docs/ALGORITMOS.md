@@ -277,10 +277,13 @@ representa fielmente o autômato (estados, iniciais, finais e transições).
 | Parser | O(tamanho do arquivo) | O(autômato) |
 | Fecho-λ | O(V + E_λ) por fecho | O(V) |
 | 1 multi→λ | O(N) | O(1) |
-| 2 λ→AFN | O(n²·|Σ| + n·m) aprox. | O(n²) |
-| 3 AFN→AFD | O(2^n · n · |Σ|) pior caso | O(2^n) |
-| 4 minimizar | O(n²·|Σ|) | O(n²) |
-| 5 palavra | O(|w|·n·|Σ|) aprox. | O(n) |
-| 6–8 produto | O(n1·n2·|Σ|) | O(n1·n2) |
-| 9 complemento | O(n·|Σ|) | O(n) |
+| 2 λ→AFN | O(n²·\|Σ\| + n·m) aprox. | O(n²) |
+| 3 AFN→AFD | O(2^n · n · \|Σ\|) pior caso | O(2^n) |
+| 4 minimizar | O(n²·\|Σ\|) | O(n²) |
+| 5 palavra | O(\|w\|·n·\|Σ\|) aprox. | O(n) |
+| 6–8 produto | O(n1·n2·\|Σ\|) | O(n1·n2) |
+| 9 complemento | O(n·\|Σ\|) | O(n) |
 | exportação | O(n + triplas) | O(1) além do arquivo |
+
+A coluna de memória é auxiliar, além do autômato de saída; a operação 1
+adiciona N transições ao autômato.
