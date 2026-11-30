@@ -108,7 +108,7 @@ com uma palavra por linha.
 
 ```bash
 # lista separada por vírgulas (palavras que não contêm vírgula)
-./src/automatos 5 automatos/srs_a1.json "ε,a,ab,ba,bb"
+./src/automatos 5 automatos/srs_a1.json "λ,a,ab,ba,bb"
 
 # arquivo TXT: uma palavra por linha
 ./src/automatos 5 automatos/srs_a1.json palavras.txt
@@ -124,10 +124,10 @@ No menu, a opção `5` pergunta:
 
 ```text
 1 - Digitar manualmente
-2 - Ler de arquivo TXT (use ε para a palavra vazia)
+2 - Ler de arquivo TXT (use λ para a palavra vazia)
 ```
 
-Linhas vazias são ignoradas; `ε` ou `<vazio>` testa a palavra vazia; o número
+Linhas vazias são ignoradas; `λ` ou `<vazio>` testa a palavra vazia; o número
 exibido no modo TXT é o da linha física. A palavra é lida caractere a
 caractere (símbolos de um caractere).
 

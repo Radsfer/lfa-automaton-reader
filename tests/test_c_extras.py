@@ -141,7 +141,7 @@ def testar_casos_limite(tmp):
     check("caso limite: AFD sem finais minimiza", r.returncode == 0,
           r.stdout + r.stderr)
 
-    r = rodar(["5", str(ENTRADA_SEM_FINAIS), "ε,a,b,ab"])
+    r = rodar(["5", str(ENTRADA_SEM_FINAIS), "λ,a,b,ab"])
     check("caso limite: AFD sem finais rejeita tudo",
           r.returncode == 0 and "ACEITA" not in r.stdout and
           r.stdout.count("REJEITA") == 4, r.stdout + r.stderr)
@@ -151,7 +151,7 @@ def testar_casos_limite(tmp):
     check("caso limite: complemento de linguagem vazia executa",
           r.returncode == 0, r.stdout + r.stderr)
     if comp.exists():
-        r = rodar(["5", str(comp), "ε,a,b,ab"])
+        r = rodar(["5", str(comp), "λ,a,b,ab"])
         check("caso limite: complemento de vazio aceita tudo",
               r.returncode == 0 and "REJEITA" not in r.stdout and
               r.stdout.count("ACEITA") == 4, r.stdout + r.stderr)

@@ -110,7 +110,7 @@ alcançáveis consumindo o mesmo símbolo. Um estado é final se pode chegar a
 um final por λ, que é a definição de final no AFN equivalente.
 
 **Observação:** o arquivo antigo de referência listava apenas `q1` como final
-em um caso onde `q2 --ε--> q1`; o resultado correto inclui `q2`, pois
+em um caso onde `q2 --λ--> q1`; o resultado correto inclui `q2`, pois
 `fecho(q2)` contém `q1`. A linguagem é a mesma, mas o conjunto canônico de
 finais é o nosso.
 

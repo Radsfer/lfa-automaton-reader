@@ -247,7 +247,7 @@ em [ALGORITMOS.md](ALGORITMOS.md).
 - `palavra_valida`: verifica se cada caractere da palavra é um símbolo de um
   caractere do alfabeto; retorna a lista de símbolos inválidos.
 
-A palavra vazia é representada por string vazia; o CLI/menu aceitam `ε` ou
+A palavra vazia é representada por string vazia; o CLI/menu aceitam `λ` ou
 `<vazio>`. A entrada do TXT ignora linhas vazias, remove BOM UTF-8 e recusa
 UTF-16/32, como o leitor JSON.
 

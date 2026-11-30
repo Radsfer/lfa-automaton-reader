@@ -350,7 +350,7 @@ static void avaliar_palavra(const Automaton *a, const char *palavra,
     if (*palavra)
         snprintf(exibir, sizeof(exibir), "%s", palavra);
     else
-        snprintf(exibir, sizeof(exibir), "ε");
+        snprintf(exibir, sizeof(exibir), "λ");
 
     if (!palavra_valida(a, palavra, invalidos, sizeof(invalidos))) {
         if (com_linha)
@@ -395,7 +395,7 @@ static void testar_palavra_cli(const Automaton *a) {
             free(linha);
             break;
         }
-        if (strcmp(linha, "ε") == 0 || strcmp(linha, "<vazio>") == 0)
+        if (strcmp(linha, "λ") == 0 || strcmp(linha, "<vazio>") == 0)
             linha[0] = '\0';
 
         if (!palavra_valida(a, linha, invalidos, sizeof(invalidos))) {
@@ -450,7 +450,7 @@ static void testar_palavras_arquivo(const Automaton *a, const char *caminho) {
             free(linha);
             continue;
         }
-        if (strcmp(linha, "ε") == 0 || strcmp(linha, "<vazio>") == 0)
+        if (strcmp(linha, "λ") == 0 || strcmp(linha, "<vazio>") == 0)
             linha[0] = '\0';
         testadas++;
         avaliar_palavra(a, linha, true, numero);
@@ -472,7 +472,7 @@ static void testar_palavras_lista(const Automaton *a, const char *lista) {
         token[n] = '\0';
         trim_inplace(token);
         if (token[0] != '\0') {
-            if (strcmp(token, "ε") == 0 || strcmp(token, "<vazio>") == 0)
+            if (strcmp(token, "λ") == 0 || strcmp(token, "<vazio>") == 0)
                 token[0] = '\0';
             avaliar_palavra(a, token, false, 0);
         }
@@ -488,7 +488,7 @@ static void testar_automato_menu(const Automaton *a) {
     bool eof;
     printf("\nComo deseja testar palavras?\n");
     printf("1 - Digitar manualmente\n");
-    printf("2 - Ler de arquivo TXT (use ε para a palavra vazia)\n");
+    printf("2 - Ler de arquivo TXT (use λ para a palavra vazia)\n");
     printf("Escolha o modo (1/2): ");
     fflush(stdout);
     modo = read_line(stdin, &eof);
@@ -733,7 +733,7 @@ static void mostrar_uso(void) {
     printf("  operações: 1 multi->AFN-lambda, 2 AFN-lambda->AFN, 3 AFN->AFD,\n");
     printf("             4 minimizar, 5 testar palavras, 6 união, 7 interseção,\n");
     printf("             8 diferença, 9 complemento\n");
-    printf("  no modo 5, use ε (ou <vazio>) para testar a palavra vazia.\n");
+    printf("  no modo 5, use λ (ou <vazio>) para testar a palavra vazia.\n");
     printf("  no modo 5, use @arquivo.txt (ou um caminho de arquivo) para\n");
     printf("  ler uma palavra por linha.\n");
     printf("  no modo -c, as operações são aplicadas em sequência sobre o mesmo\n");
@@ -900,7 +900,7 @@ static bool executar_cli(int argc, char **argv) {
         const char *escolha;
         const Automaton *escolhido;
         if (argc < 4) {
-            printf("Erro: informe as palavras (use ε para a palavra vazia).\n");
+            printf("Erro: informe as palavras (use λ para a palavra vazia).\n");
             automaton_free(&a1);
             automaton_free(&a2);
             exit(1);

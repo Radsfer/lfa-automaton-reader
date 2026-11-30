@@ -295,7 +295,7 @@ def testar_operacao_4(tmp):
 
 
 def testar_operacao_5():
-    palavras_teste = ["ε", "a", "b", "ab", "ba", "bb", "aba",
+    palavras_teste = ["λ", "a", "b", "ab", "ba", "bb", "aba",
                       "bab", "aa", "aab", "abab"]
     r = rodar("5", CASOS / "a1.json", ",".join(palavras_teste))
     check("op5: executa", r.returncode == 0, r.stdout + r.stderr)
@@ -308,13 +308,13 @@ def testar_operacao_5():
         if " -> " not in linha:
             continue
         palavra, resultado = linha.split(" -> ", 1)
-        palavra = "" if palavra == "ε" else palavra
+        palavra = "" if palavra == "λ" else palavra
         obtidos[palavra] = resultado.strip()
 
     ok = True
     detalhe = ""
     for palavra in palavras_teste:
-        w = "" if palavra == "ε" else palavra
+        w = "" if palavra == "λ" else palavra
         esperado = "ACEITA" if l1(w) else "REJEITA"
         if obtidos.get(w) != esperado:
             ok = False

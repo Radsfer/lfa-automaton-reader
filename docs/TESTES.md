@@ -149,7 +149,7 @@ script para o modelo do SRS (o produto não aceita o formato antigo).
 | `afn-minimizado.json` | aluno 7 estados × professor 4; linguagem; minimização para 4; alcançáveis; isomorfismo com `automatoProfessor`; professor minimizado |
 
 O caso `lambda-toafn` é o conhecido: nosso resultado tem finais `q1, q2` e o
-arquivo antigo listava só `q1`, mas `q2 --ε--> q1`; pelo fecho, `q2` também é
+arquivo antigo listava só `q1`, mas `q2 --λ--> q1`; pelo fecho, `q2` também é
 final. A linguagem é igual e o teste aceita o conjunto esperado como
 subconjunto.
 
