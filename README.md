@@ -76,6 +76,13 @@ S - Salvar autômato atual em JSON
 E - Exportar AF(s) em TXT
 ```
 
+No `E`, quando houver `automato2`, o menu pergunta:
+
+```text
+1 - Somente o autômato atual (resultado)
+2 - Ambos (automato1 + automato2) [2]
+```
+
 Cada operação de transformação grava `resultado.json`, mostra o autômato e
 passa a usá-lo como autômato atual, permitindo encadear operações.
 
@@ -253,7 +260,8 @@ Há três formas de gravar:
 - **`E` / `-e`**: **exporta os AFs atuais sem transformação em TXT**:
   - um autômato: uma seção com `Alfabeto`, `Estados`, `Estados Iniciais`,
     `Estados Finais` e `Transições`;
-  - dois: seções `AUTOMATO 1` e `AUTOMATO 2`.
+  - dois: o menu `E` pergunta se exporta somente o atual (resultado) ou ambos;
+    em `-e`/CLI, grava as seções `AUTOMATO 1` e `AUTOMATO 2`.
   - o campo `descricao`, quando presente, é impresso na seção.
 
 Formato do TXT (o mesmo da tela):

@@ -21,11 +21,12 @@
 ## Descrição
 
 ### Texto do Requisito
-> O sistema deve gerar um arquivo TXT com o(s) AF(s) atual(is) sem transformação; quando houver `automato2`, o arquivo deve conter duas seções (`AUTOMATO 1` e `AUTOMATO 2`), e quando houver apenas um, uma seção. O TXT deve listar alfabeto, estados, iniciais, finais e transições.
+> O sistema deve permitir exportar o(s) AF(s) atual(is) sem transformação para TXT. Quando houver `automato2`, o menu deve permitir escolher entre somente o autômato atual (resultado) ou ambos; “ambos” gera as seções `AUTOMATO 1` e `AUTOMATO 2`, e “somente atual” gera uma seção. O TXT deve listar alfabeto, estados, iniciais, finais e transições.
 
 ### Condições de Aplicação
 - Há pelo menos um autômato carregado.
 - A exportação -e ou a opção E do menu é solicitada.
+- Com dois autômatos, o menu E permite escolher “somente atual” ou “ambos”.
 
 ---
 
@@ -60,7 +61,7 @@ Permitir inspecionar o autômato atual sem executar uma operação.
 Funcionalidade: Exportação TXT
   Cenário: Exportar dois autômatos
     Dado um JSON com automato1 e automato2
-    Quando a exportação é solicitada
+    Quando a exportação com "ambos" é solicitada
     Então o TXT contém as seções AUTOMATO 1 e AUTOMATO 2
     E lista alfabeto, estados, iniciais, finais e transições
 ```
@@ -68,7 +69,7 @@ Funcionalidade: Exportação TXT
 ### Casos de Teste Associados
 | ID do Teste | Descrição | Resultado Esperado |
 |-------------|-----------|--------------------|
-| TEST-FUNC-014 | Exportação com um e dois autômatos | O arquivo exportado é TXT e contém AUTOMATO 1/AUTOMATO 2 quando há dois AFs e uma seção quando há um; lista os cinco campos. |
+| TEST-FUNC-014 | Exportação com um e dois autômatos | O arquivo exportado é TXT; com dois AFs, “ambos” contém AUTOMATO 1/AUTOMATO 2 e “somente atual” contém uma seção; com um AF, uma seção; lista os cinco campos. |
 
 ---
 

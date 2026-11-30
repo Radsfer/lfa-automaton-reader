@@ -103,14 +103,15 @@ def testar_exportacao(tmp):
               txt[:200])
 
     menu_saida = tmp / "export_menu.txt"
-    entrada_menu = (f"{ENTRADA_BIN}\nE\n{menu_saida}\n0\n")
+    entrada_menu = (f"{ENTRADA_BIN}\nE\n1\n{menu_saida}\n0\n")
     r = rodar([], entrada_menu)
     check("exportar menu E executa", r.returncode == 0,
           r.stdout + r.stderr)
     if menu_saida.exists():
         txt = menu_saida.read_text(encoding="utf-8")
-        check("exportar menu E grava TXT com os 2 AFs",
-              "AUTOMATO 1" in txt and "AUTOMATO 2" in txt, txt[:200])
+        check("exportar menu E grava somente o resultante",
+              "AF(s) exportado(s)" in txt and "AUTOMATO 2" not in txt,
+              txt[:300])
 
 
 def testar_descricao(tmp):

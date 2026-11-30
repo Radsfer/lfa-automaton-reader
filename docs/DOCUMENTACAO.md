@@ -280,8 +280,9 @@ formato é o mesmo do SRS e é aceito de volta pelo parser.
 
 - **um autômato**: uma seção com `Alfabeto`, `Estados`, `Estados Iniciais`,
   `Estados Finais`, `Transições` e `Descrição` (se houver);
-- **dois autômatos**: seções `AUTOMATO 1` e `AUTOMATO 2`, cada uma com sua
-  descrição e seus campos.
+- **dois autômatos**: com a opção “ambos”, seções `AUTOMATO 1` e
+  `AUTOMATO 2`, cada uma com sua descrição e seus campos; com a opção
+  “somente atual”, uma seção.
 
 O TXT é legível e inclui a descrição; é o formato de “voltar o input”. O
 parser do programa lê JSON, não TXT. Para um resultado JSON, use `S` ou um
@@ -291,10 +292,10 @@ caminho `.json`.
 
 - `S` (“Salvar autômato atual”) grava o **automato1 atual** em
   `resultado.json`, no formato de resultado (sem `descricao`);
-- `E` (“Exportar AF(s)”) grava **os AFs atuais em TXT** no caminho
-  informado, com `descricao` e seções `AUTOMATO 1`/`AUTOMATO 2`.
-- Um resultado de operação com caminho terminado em `.txt` também é gravado
-  em TXT (com a descrição); caminhos `.json` continuam JSON.
+- `E` (“Exportar AF(s)”) grava os AFs atuais em TXT no caminho
+  informado. Com dois autômatos, pergunta se exporta somente o atual
+  (resultado) ou ambos; “ambos” cria as seções `AUTOMATO 1` e
+  `AUTOMATO 2`.
 
 ## 8. Interfaces
 

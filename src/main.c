@@ -680,6 +680,24 @@ static void menu_principal(const char *entrada_inicial,
             } else {
                 char *caminho;
                 bool e;
+                bool ambos = tem_a2;
+
+                if (tem_a2) {
+                    char *modo;
+                    bool e2;
+                    printf("Exportar:\n");
+                    printf("1 - Somente o autômato atual (resultado)\n");
+                    printf("2 - Ambos (automato1 + automato2) [2]: ");
+                    fflush(stdout);
+                    modo = read_line(stdin, &e2);
+                    if (modo) {
+                        trim_inplace(modo);
+                        if (strcmp(modo, "1") == 0)
+                            ambos = false;
+                        free(modo);
+                    }
+                }
+
                 printf("Nome do arquivo de exportação [af_exportado.txt]: ");
                 fflush(stdout);
                 caminho = read_line(stdin, &e);
@@ -689,7 +707,7 @@ static void menu_principal(const char *entrada_inicial,
                         free(caminho);
                         caminho = xstrdup("af_exportado.txt");
                     }
-                    exportar_afs(&a1, &a2, tem_a2, caminho);
+                    exportar_afs(&a1, ambos ? &a2 : NULL, ambos, caminho);
                     free(caminho);
                 }
             }
@@ -789,6 +807,7 @@ static void mostrar_uso(void) {
     printf("  autômato (1-4 e 6-9; a operação 5 não entra na cadeia).\n");
     printf("  no modo -e, exporta o(s) AF(s) atuais em TXT; se houver automato2,\n");
     printf("  grava as duas seções AUTOMATO 1/2, senão grava uma seção.\n");
+    printf("  no menu E, com automato2, escolha somente o atual ou ambos.\n");
     printf("  no modo --menu, carrega o JSON, testa o TXT opcional e entra no menu;\n");
     printf("  use make run <entrada.json> [palavras.txt] para esse fluxo.\n");
 }
