@@ -184,7 +184,7 @@ subconjunto.
 - JSON em uma linha: lê e opera;
 - JSON com quebras/indentação estranhas: lê e opera;
 - operação 1 com 1 inicial: erro controlado;
-- operação 2 em AFN sem λ: erro controlado;
+- operação 2 em AFN sem λ: identidade (cópia equivalente);
 - operação 3 em AFN-λ: erro controlado;
 - operação 6 sem `automato2`: erro citando `automato2`.
 

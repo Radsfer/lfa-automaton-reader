@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Testes específicos do porte C: opção 5 com terminal e arquivo TXT."""
+import json
 import os
 import subprocess
 import sys
@@ -174,9 +175,15 @@ def testar_casos_limite(tmp):
           r.returncode != 0 and "1 estado" in (r.stdout + r.stderr),
           r.stdout + r.stderr)
 
-    r = rodar(["2", str(ENTRADA_AFN), str(tmp / "erro2.json")])
-    check("erro: operação 2 sem lambda falha",
-          r.returncode != 0 and "AFN normal" in (r.stdout + r.stderr),
+    saida_op2 = tmp / "op2_sem_lambda.json"
+    r = rodar(["2", str(ENTRADA_AFN), str(saida_op2)])
+    ok_op2 = r.returncode == 0
+    if ok_op2:
+        d = json.loads(saida_op2.read_text(encoding="utf-8"))
+        if "automato1" in d:
+            d = d["automato1"]
+        ok_op2 = not any(t[2] == "λ" for t in d["transicoes"])
+    check("operação 2 sem lambda: identidade sem λ", ok_op2,
           r.stdout + r.stderr)
 
     r = rodar(["3", str(ENTRADA_A1), str(tmp / "erro3.json")])

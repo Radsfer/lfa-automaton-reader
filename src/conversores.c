@@ -303,14 +303,16 @@ bool automato_multi_para_afne(Automaton *a, char *erro, size_t erro_len) {
 bool automato_afne_para_afn(const Automaton *in, Automaton *out,
                             char *erro, size_t erro_len) {
     size_t n, i, j, k, x, y;
+    (void)erro;
+    (void)erro_len;
     IndexVec *closures;
     IndexVec start;
 
     automaton_init(out);
     if (!automaton_has_epsilon(in)) {
-        set_error(erro, erro_len,
-                  "este autômato já é um AFN normal (não possui transições λ); nenhuma conversão foi realizada");
-        return false;
+        /* Já é um AFN: a operação 2 é idempotente. */
+        automaton_clone(in, out);
+        return true;
     }
 
     automaton_clone(in, out);

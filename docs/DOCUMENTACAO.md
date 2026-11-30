@@ -226,9 +226,9 @@ As operações são implementadas em `conversores.c`:
 | 9 | `automato_complemento` | AFD | AFD completo com finais invertidos |
 
 Antes das operações 4 e 6–9, `automato_garantir_afd` converte λ/AFN para AFD
-quando necessário. As operações 1 e 2 exigem a forma correspondente e falham
-com mensagem clara quando ela não existe (por exemplo, operação 1 com um único
-inicial, operação 2 sem transições λ).
+quando necessário. A operação 1 exige 2 ou mais iniciais. A operação 2 é
+idempotente: se o autômato já é um AFN sem λ, devolve uma cópia equivalente em
+vez de erro. A operação 3 exige ausência de λ.
 
 O produto usa a **união dos alfabetos**; símbolos ausentes em um dos AFDs são
 tratados pelo estado de erro `∅` da completação. O complemento é relativo ao

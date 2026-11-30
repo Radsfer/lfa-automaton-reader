@@ -21,11 +21,12 @@
 ## Descrição
 
 ### Texto do Requisito
-> O sistema deve converter um AFN-lambda em um AFN equivalente sem transições "λ", calculando o fecho-lambda de cada estado e ajustando transições e estados finais.
+> O sistema deve converter um AFN-lambda em um AFN equivalente sem transições "λ", calculando o fecho-lambda de cada estado e ajustando transições e estados finais. Se não houver transições λ, deve devolver um AFN equivalente ao de entrada.
 
 ### Condições de Aplicação
 - O autômato contém transições λ.
 - A operação 2 é solicitada.
+- Se não houver λ, a operação é idempotente e devolve uma cópia equivalente.
 
 ---
 
@@ -68,7 +69,7 @@ Funcionalidade: Remoção de transições lambda
 ### Casos de Teste Associados
 | ID do Teste | Descrição | Resultado Esperado |
 |-------------|-----------|--------------------|
-| TEST-FUNC-004 | Conversão de AFN-lambda em AFN | O AFN resultante não contém transições "λ", Q1 é estado final e as palavras "a", "ba" e "ab" são aceitas. |
+| TEST-FUNC-004 | Conversão de AFN-lambda em AFN | O AFN resultante não contém transições "λ", Q1 é estado final e as palavras "a", "ba" e "ab" são aceitas; sem λ na entrada, a saída é equivalente à entrada. |
 
 ---
 

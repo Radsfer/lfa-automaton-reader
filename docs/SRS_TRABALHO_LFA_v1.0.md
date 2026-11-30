@@ -153,7 +153,7 @@ Os requisitos estão na seção 3 e em fichas individuais em `docs/requisitos/`;
 | REQ-FUNC-001 | O sistema deve ler um arquivo JSON contendo o objeto "automato1" e, opcionalmente, o objeto "automato2", cada um com os campos "alfabeto", "estados", "estados_finais", "estados_iniciais" e "transicoes" e, opcionalmente, "descricao". |
 | REQ-FUNC-002 | O sistema deve rejeitar, com mensagem de erro que identifique o campo e o valor inválidos, todo autômato em que: (a) um estado final ou inicial não pertença a "estados"; (b) uma transição referencie estado inexistente; (c) o símbolo de uma transição não pertença ao alfabeto nem seja "λ". |
 | REQ-FUNC-003 | O sistema deve converter um AFN com N estados iniciais (N ≥ 2) em um AFN-lambda equivalente com exatamente um estado inicial, adicionando um novo estado inicial com transições "λ" para cada estado inicial original. |
-| REQ-FUNC-004 | O sistema deve converter um AFN-lambda em um AFN equivalente sem transições "λ", calculando o fecho-lambda de cada estado e ajustando transições e estados finais. |
+| REQ-FUNC-004 | O sistema deve converter um AFN-lambda em um AFN equivalente sem transições "λ", calculando o fecho-lambda de cada estado e ajustando transições e estados finais. Se não houver transições λ, deve devolver um AFN equivalente ao de entrada. |
 | REQ-FUNC-005 | O sistema deve converter um AFN em um AFD equivalente pela construção de subconjuntos, gerando somente os estados alcançáveis a partir do estado inicial. |
 | REQ-FUNC-006 | O sistema deve produzir, a partir de um AFD, o AFD equivalente com o menor número possível de estados, removendo estados inalcançáveis e unindo estados equivalentes. |
 | REQ-FUNC-007 | O sistema deve informar, para cada palavra fornecida, se ela é aceita ou rejeitada pelo autômato indicado, incluindo a palavra vazia. |
@@ -201,7 +201,7 @@ Formato de entrada e saída conforme [REF-001] (REQ-FUNC-001 e REQ-FUNC-012). Pr
 | REQ-FUNC-001 | Teste | o sistema carrega 3 estados, 2 símbolos, 1 estado inicial, 1 estado final e 5 transições |
 | REQ-FUNC-002 | Teste | o sistema encerra com erro citando "transicoes" e "Q9" e não executa a operação |
 | REQ-FUNC-003 | Teste, Inspeção / Revisão | o AFN-lambda resultante tem 1 estado inicial com transições "λ" para Q0 e Q1 e reconhece a mesma linguagem |
-| REQ-FUNC-004 | Teste | o AFN resultante não contém transições "λ", Q1 é estado final e as palavras "a", "ba" e "ab" são aceitas |
+| REQ-FUNC-004 | Teste | o AFN resultante não contém transições "λ", Q1 é estado final e as palavras "a", "ba" e "ab" são aceitas; sem λ na entrada, a saída é equivalente à entrada |
 | REQ-FUNC-005 | Teste | cada par (estado, símbolo) do AFD possui no máximo uma transição e a linguagem reconhecida é a mesma |
 | REQ-FUNC-006 | Teste, Análise | os estados equivalentes são unidos e o número de estados diminui sem alterar a linguagem |
 | REQ-FUNC-007 | Teste, Demonstração | o sistema responde aceita, aceita, rejeitada e rejeitada, respectivamente |
