@@ -16,7 +16,7 @@
 | Versão | Data | Autor | Alterações |
 |--------|------|-------|------------|
 | 1.0 | 07/11/2026 | Rafael Adolfo Silva Ferreira | Rascunho inicial |
-| 1.1 | 29/11/2026 | Luiza Magalhães Miranda | Revisão para a entrega final em C: consistência com a implementação, testes, lambda `λ`, exportação TXT, `descricao` e referências internas |
+| 1.1 | 29/11/2026 | Luiza Magalhães Miranda | Revisão para a entrega final em C: consistência com a implementação, testes, lambda `λ`, exportação TXT, `descricao`, referências internas e consolidação final |
 
 ---
 
@@ -26,7 +26,7 @@
 Este documento especifica os requisitos do sistema de manipulação de autômatos finitos, responsável por ler autômatos em JSON, convertê-los entre AFN, AFN-lambda e AFD, minimizá-los, testar palavras e realizar operações entre autômatos.
 
 ### 1.2 Escopo (Scope)
-- **a)** Produto: Manipulador de Autômatos Finitos (nome provisório);
+- **a)** Produto: Manipulador de Autômatos Finitos;
 - **b)** O produto lerá um ou dois autômatos em JSON e executará as 9 operações do trabalho: conversão de AFN com múltiplos estados iniciais para AFN-lambda, AFN-lambda para AFN, AFN para AFD, minimização de AFD, teste de palavras, união, interseção, subtração e complemento;
 - **c)** Objetivo: atender ao trabalho da disciplina, com entrega em 29/11/2026 às 23h59, usando C (puro) como linguagem de implementação;
 - **d)** Não há especificação de nível superior além do enunciado no quadro.
@@ -57,7 +57,6 @@ Este documento especifica os requisitos do sistema de manipulação de autômato
 | AFN-lambda | AFN com transições lambda |
 | AFD | Autômato Finito Determinístico |
 | JSON | JavaScript Object Notation |
-| TBD | To Be Defined (a definir) |
 
 ---
 
@@ -70,13 +69,13 @@ Produto independente, executado por linha de comando, que recebe um arquivo JSON
 Não aplicável.
 
 #### 2.1.2 Interfaces de Usuário
-Interface textual: menu interativo e linha de comando. As palavras podem ser digitadas no terminal ou lidas de um arquivo TXT com uma palavra por linha; o(s) AF(s) atual(is) podem ser exportados em TXT (TBD-001).
+Interface textual: menu interativo, linha de comando e modo `--menu`. As palavras podem ser digitadas no terminal ou lidas de um arquivo TXT com uma palavra por linha; o(s) AF(s) atual(is) podem ser exportados em TXT.
 
 #### 2.1.3 Interfaces de Hardware
 Não aplicável.
 
 #### 2.1.4 Interfaces de Software
-Compilador C (gcc ou clang, C11; nome e versão em TBD-006), sem bibliotecas externas. Formato de dados: JSON conforme [REF-001].
+Compilador C11 (gcc ou clang), sem bibliotecas externas. Formato de dados: JSON conforme [REF-001].
 
 Estrutura da entrada:
 ```json
@@ -98,7 +97,7 @@ Cada transição tem a forma [origem, destino, símbolo]. "automato2" é opciona
 Não aplicável.
 
 #### 2.1.6 Restrições de Memória
-TBD-008.
+As estruturas são dinâmicas e não há limite fixo de estados ou transições. Entradas com crescimento exponencial podem consumir tempo e memória; os casos medidos estão em `casos_dificeis/RELATORIO.md`.
 
 #### 2.1.7 Operações
 Menu interativo e execução não interativa por operação, com leitura de arquivo JSON e gravação do resultado.
@@ -121,12 +120,12 @@ Estudantes e avaliador da disciplina, com conhecimento de teoria de autômatos e
 - A implementação C deve ser acompanhada de uma suíte de testes automatizados que valide o parser, as operações e os casos-limite (REQ-DES-002).
 
 ### 2.5 Suposições e Dependências (Assumptions and Dependencies)
-- A entrega usa C (puro) como linguagem extra;
-- As operações binárias (itens 6 a 8) recebem dois AFDs; o complemento (item 9) recebe um AFD;
-- A suíte de testes automatizados deve cobrir o parser, as operações e os casos-limite (TBD-007).
+- A entrega usa C (puro) como linguagem de implementação;
+- As operações binárias (itens 6 a 8) recebem dois autômatos e os convertem a AFD quando necessário; o complemento (item 9) recebe um autômato e o completa/determiniza;
+- A suíte de testes automatizados cobre o parser, as operações e os casos-limite (229 verificações).
 
 ### 2.6 Distribuição de Requisitos (Apportioning of Requirements)
-Alocação por módulo C; a suíte de testes automatizados cobre o comportamento esperado (TBD-007). Nenhum requisito adiado para versões futuras.
+Alocação por módulo C; a suíte de testes automatizados cobre o comportamento esperado (229 verificações). Nenhum requisito adiado para versões futuras.
 
 ### 2.7 Requisitos Especificados (Specified Requirements)
 Os requisitos estão na seção 3 e em fichas individuais em `docs/requisitos/`; a identificação única é `REQ-[CATEGORIA]-[NNN]`. O índice das fichas está em [`docs/requisitos/README.md`](requisitos/README.md).
@@ -140,7 +139,7 @@ Os requisitos estão na seção 3 e em fichas individuais em `docs/requisitos/`;
 | Item | Propósito | Fonte/Destino | Formato |
 |------|-----------|---------------|---------|
 | Arquivo de entrada | Fornecer "automato1" e, opcionalmente, "automato2" | Usuário | JSON (seção 2.1.4) |
-| Palavras de teste | Palavras a verificar | Usuário | TBD-001 |
+| Palavras de teste | Palavras a verificar | Usuário | terminal (λ ou <vazio>) ou TXT, uma palavra por linha |
 | Arquivo de saída | Autômato resultante | Usuário | JSON, mesmos campos da entrada |
 | Exportação de AFs | AF(s) atual(is), sem transformação | Usuário | TXT legível (uma ou duas seções) |
 | Descrição | Metadado textual opcional por autômato | Usuário | string JSON; impressa no resultado/exportação TXT |
@@ -169,10 +168,10 @@ Os requisitos estão na seção 3 e em fichas individuais em `docs/requisitos/`;
 Sequência de operações: validar (FUNC-002) antes de qualquer operação; conversão completa AFN com múltiplos iniciais → AFN-lambda → AFN → AFD (FUNC-003 a FUNC-005). Respostas a situações anormais: FUNC-002 e FUNC-013.
 
 ### 3.3 Requisitos de Usabilidade
-TBD-009.
+O sistema deve oferecer menu textual com opções numéricas e letras, entrada de palavras pelo terminal ou TXT, mensagens de erro com campo e, quando aplicável, linha/coluna, e exportação TXT legível.
 
 ### 3.4 Requisitos de Desempenho
-TBD-008. Valores numéricos serão definidos após medição.
+Não há limite fixo de estados ou transições; as estruturas são dinâmicas. Operações de determinação, produto e minimização podem crescer exponencialmente ou quadraticamente; os tempos medidos estão em `casos_dificeis/RELATORIO.md`.
 
 ### 3.5 Requisitos Lógicos de Banco de Dados
 Não aplicável.
@@ -189,8 +188,8 @@ Não aplicável.
 Formato de entrada e saída conforme [REF-001] (REQ-FUNC-001 e REQ-FUNC-012). Prazo em REQ-CONF-001.
 
 ### 3.8 Atributos do Sistema de Software
-- **Manutenibilidade:** um módulo C por operação (TBD-007);
-- **Portabilidade:** gcc/clang em macOS, Debian, Ubuntu e Linux Mint, com C11 (TBD-006).
+- **Manutenibilidade:** um módulo C por operação;
+- **Portabilidade:** gcc/clang em C11 no macOS, Debian, Ubuntu e Linux Mint.
 
 ---
 
@@ -226,19 +225,3 @@ As fichas individuais, com critérios de aceitação e casos de teste, estão no
 
 ## 5. Informações de Suporte (Supporting Information)
 A numeração das operações segue a ordem do quadro: 1 múltiplos iniciais → AFN-lambda; 2 AFN-lambda → AFN; 3 AFN → AFD; 4 minimizar AFD; 5 teste de palavras; 6 união; 7 interseção; 8 subtração; 9 complemento. Estas informações fazem parte dos requisitos.
-
----
-
-## Apêndice C — Lista de Itens a Definir (TBD)
-
-| ID | Localização | Descrição | Responsável | Prazo |
-|----|-------------|-----------|-------------|-------|
-| TBD-001 | 2.1.2, FUNC-007, FUNC-012 | Como o usuário escolhe a operação, informa palavras (e a palavra vazia) e o arquivo de saída | Rafael | 12/11/2026 |
-| TBD-002 | FUNC-008 a FUNC-010 | Tratamento de alfabetos diferentes entre os dois autômatos | Rafael | 12/11/2026 |
-| TBD-003 | FUNC-003 | Comportamento com 1 estado inicial | Rafael | 12/11/2026 |
-| TBD-004 | FUNC-005 | Nomeação dos estados gerados na determinização | Rafael | 12/11/2026 |
-| TBD-005 | FUNC-006 | AFD parcial ou completo na entrada da minimização | Rafael | 12/11/2026 |
-| TBD-006 | 2.1.4, DES-001 | Compilador C e versão (gcc/clang) | Rafael | 12/11/2026 |
-| TBD-007 | DES-002 | Escopo da suíte de testes automatizados | Rafael | 10/11/2026 |
-| TBD-008 | 2.1.6, 3.4 | Limites de memória e desempenho | Rafael | 15/11/2026 |
-| TBD-009 | 3.3 | Requisitos de usabilidade | Rafael | 15/11/2026 |
