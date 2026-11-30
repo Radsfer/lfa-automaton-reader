@@ -18,18 +18,18 @@ O alvo `make test`:
 4. roda `tests/test_srs.py` (107 verificações) com `AUTOMATOS_BIN` apontando
    para o binário C;
 5. roda `tests/test_ano_passado.py` (42 verificações) com os fixtures locais;
-6. roda `tests/test_c_extras.py` (38 verificações).
+6. roda `tests/test_c_extras.py` (39 verificações).
 
 Resultado esperado:
 
 ```text
 Todos os 107 testes passaram.
 Todos os 42 testes passaram.
-Todos os 38 testes extras do C passaram.
+Todos os 39 testes extras do C passaram.
 Testes de leitura: 39/39 OK.
 ```
 
-Total: **39 + 107 + 42 + 38 = 226**.
+Total: **39 + 107 + 42 + 39 = 227**.
 
 ## 2. Camada 1 — parser (`testar_leitor.c`)
 
@@ -153,7 +153,7 @@ arquivo antigo listava só `q1`, mas `q2 --λ--> q1`; pelo fecho, `q2` também �
 final. A linguagem é igual e o teste aceita o conjunto esperado como
 subconjunto.
 
-## 5. Camada 4 — extras do C (`test_c_extras.py`, 38)
+## 5. Camada 4 — extras do C (`test_c_extras.py`, 39)
 
 ### 5.1 Opção 5 — terminal/TXT (13)
 
@@ -162,11 +162,12 @@ subconjunto.
 - menu, modo 1 (terminal): `abab` aceita, `abb` rejeita;
 - menu, modo 2 (TXT): linha 1 aceita, linha 3 rejeita.
 
-### 5.2 Exportação TXT (6)
+### 5.2 Exportação TXT (7)
 
 - `-e` com dois AFs: executa e grava TXT com `AUTOMATO 1` e `AUTOMATO 2`;
 - `-e` com um AF: grava uma seção;
-- menu `E`: executa e grava somente o resultante quando escolhido `1`.
+- menu `E`: grava somente o resultante quando escolhido `1`;
+- menu `E`: opção `3` grava originais + resultado.
 
 ### 5.3 `descricao` (5)
 
@@ -198,11 +199,11 @@ subconjunto.
 
 | Ambiente | Resultado |
 |---|---|
-| macOS — build normal | 226/226 |
-| macOS — ASan + UBSan | 226/226, sem erros/leaks |
-| Debian 12 + gcc | 226/226 |
-| Ubuntu 24.04 + gcc | 226/226 |
-| Linux Mint 22.1 + gcc | 226/226 |
+| macOS — build normal | 227/227 |
+| macOS — ASan + UBSan | 227/227, sem erros/leaks |
+| Debian 12 + gcc | 227/227 |
+| Ubuntu 24.04 + gcc | 227/227 |
+| Linux Mint 22.1 + gcc | 227/227 |
 
 Comandos:
 

@@ -120,3 +120,32 @@ bool salvar_automata_txt(const char *caminho, const Automaton *a1,
     ok = finish_file(f, caminho, erro, erro_len);
     return ok;
 }
+
+bool salvar_originais_resultado_txt(const char *caminho,
+                                    const Automaton *orig1,
+                                    const Automaton *orig2,
+                                    const Automaton *resultado,
+                                    const char *titulo,
+                                    char *erro, size_t erro_len) {
+    FILE *f;
+    bool ok;
+
+    erro[0] = '\0';
+    errno = 0;
+    f = fopen(caminho, "wb");
+    if (!f) {
+        set_error(erro, erro_len, "não foi possível criar o arquivo: %s", caminho);
+        return false;
+    }
+
+    fputs("=========================\n", f);
+    fprintf(f, "%s\n", titulo);
+    fputs("=========================\n\n", f);
+    write_automato(f, orig1, "AUTOMATO 1 — original");
+    fputc('\n', f);
+    write_automato(f, orig2, "AUTOMATO 2 — original");
+    fputc('\n', f);
+    write_automato(f, resultado, "RESULTADO — automato1 atual");
+    ok = finish_file(f, caminho, erro, erro_len);
+    return ok;
+}

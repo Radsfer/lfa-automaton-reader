@@ -21,12 +21,12 @@
 ## Descrição
 
 ### Texto do Requisito
-> O sistema deve permitir exportar o(s) AF(s) atual(is) sem transformação para TXT. Quando houver `automato2`, o menu deve permitir escolher entre somente o autômato atual (resultado) ou ambos; “ambos” gera as seções `AUTOMATO 1` e `AUTOMATO 2`, e “somente atual” gera uma seção. O TXT deve listar alfabeto, estados, iniciais, finais e transições.
+> O sistema deve permitir exportar o(s) AF(s) atual(is) sem transformação para TXT. Quando houver `automato2`, o menu deve permitir escolher entre somente o autômato atual (resultado), ambos ou os originais + resultado; “ambos” gera as seções `AUTOMATO 1` e `AUTOMATO 2`, “somente atual” gera uma seção e “originais + resultado” gera também `RESULTADO — automato1 atual`. O TXT deve listar alfabeto, estados, iniciais, finais e transições.
 
 ### Condições de Aplicação
 - Há pelo menos um autômato carregado.
 - A exportação -e ou a opção E do menu é solicitada.
-- Com dois autômatos, o menu E permite escolher “somente atual” ou “ambos”.
+- Com dois autômatos, o menu E permite escolher “somente atual”, “ambos” ou “originais + resultado”.
 
 ---
 
@@ -63,13 +63,18 @@ Funcionalidade: Exportação TXT
     Dado um JSON com automato1 e automato2
     Quando a exportação com "ambos" é solicitada
     Então o TXT contém as seções AUTOMATO 1 e AUTOMATO 2
+
+  Cenário: Exportar originais + resultado
+    Dado um JSON com automato1 e automato2 e uma operação aplicada
+    Quando a exportação com "originais + resultado" é solicitada
+    Então o TXT contém AUTOMATO 1 original, AUTOMATO 2 original e RESULTADO
     E lista alfabeto, estados, iniciais, finais e transições
 ```
 
 ### Casos de Teste Associados
 | ID do Teste | Descrição | Resultado Esperado |
 |-------------|-----------|--------------------|
-| TEST-FUNC-014 | Exportação com um e dois autômatos | O arquivo exportado é TXT; com dois AFs, “ambos” contém AUTOMATO 1/AUTOMATO 2 e “somente atual” contém uma seção; com um AF, uma seção; lista os cinco campos. |
+| TEST-FUNC-014 | Exportação com um e dois autômatos | O arquivo exportado é TXT; com dois AFs, “ambos” contém AUTOMATO 1/AUTOMATO 2, “somente atual” contém uma seção e “originais + resultado” contém as três seções; com um AF, uma seção; lista os cinco campos. |
 
 ---
 

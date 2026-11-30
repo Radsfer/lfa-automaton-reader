@@ -263,6 +263,21 @@ static bool exportar_afs(const Automaton *a1, const Automaton *a2,
     return true;
 }
 
+static bool exportar_originais_resultado(const Automaton *orig1,
+                                         const Automaton *orig2,
+                                         const Automaton *resultado,
+                                         const char *destino) {
+    char erro[1024];
+    if (!salvar_originais_resultado_txt(destino, orig1, orig2, resultado,
+                                        "AF(s) exportado(s) — originais + resultado",
+                                        erro, sizeof(erro))) {
+        printf("Erro ao exportar TXT: %s\n", erro);
+        return false;
+    }
+    printf("AF(s) exportado(s) em %s\n", destino);
+    return true;
+}
+
 /* ------------------------------------------------------------------ */
 /* operações                                                          */
 /* ------------------------------------------------------------------ */
@@ -562,16 +577,29 @@ static bool carregar_no_menu(Automaton *a1, Automaton *a2, bool *tem_a2) {
 /* menu                                                               */
 /* ------------------------------------------------------------------ */
 
+static void guardar_originais(Automaton *orig1, Automaton *orig2,
+                              bool *tem_originais,
+                              const Automaton *a1, const Automaton *a2) {
+    automaton_free(orig1);
+    automaton_free(orig2);
+    automaton_clone(a1, orig1);
+    automaton_clone(a2, orig2);
+    *tem_originais = true;
+}
+
 static void menu_principal(const char *entrada_inicial,
                            const char *palavras_iniciais) {
     Automaton a1, a2;
-    bool tem_a2 = false, carregado = false;
+    Automaton orig1, orig2;
+    bool tem_a2 = false, carregado = false, tem_originais = false;
     bool continuar = true;
     char *linha;
     bool eof;
 
     automaton_init(&a1);
     automaton_init(&a2);
+    automaton_init(&orig1);
+    automaton_init(&orig2);
 
     printf("\n=========================\n");
     printf(" Trabalho de LFA - Autômatos\n");
@@ -590,12 +618,15 @@ static void menu_principal(const char *entrada_inicial,
             free(caminho);
             automaton_free(&a1);
             automaton_free(&a2);
+            automaton_free(&orig1);
+            automaton_free(&orig2);
             exit(1);
         }
         automaton_move(&a1, &t1);
         automaton_move(&a2, &t2);
         tem_a2 = t2tem;
         carregado = true;
+        guardar_originais(&orig1, &orig2, &tem_originais, &a1, &a2);
         printf("Carregado: %zu estados, %zu símbolos\n",
                a1.states.count, a1.alphabet.count);
         if (tem_a2)
@@ -610,6 +641,8 @@ static void menu_principal(const char *entrada_inicial,
     } else {
         printf("Carregue o autômato inicial.\n");
         carregado = carregar_no_menu(&a1, &a2, &tem_a2);
+        if (carregado)
+            guardar_originais(&orig1, &orig2, &tem_originais, &a1, &a2);
     }
 
     while (continuar) {
@@ -649,8 +682,10 @@ static void menu_principal(const char *entrada_inicial,
         upper_inplace(linha);
 
         if (strcmp(linha, "L") == 0) {
-            if (carregar_no_menu(&a1, &a2, &tem_a2))
+            if (carregar_no_menu(&a1, &a2, &tem_a2)) {
                 carregado = true;
+                guardar_originais(&orig1, &orig2, &tem_originais, &a1, &a2);
+            }
             free(linha);
             continue;
         }
@@ -680,20 +715,25 @@ static void menu_principal(const char *entrada_inicial,
             } else {
                 char *caminho;
                 bool e;
-                bool ambos = tem_a2;
+                int escolha_export = tem_a2 ? 2 : 1;
 
                 if (tem_a2) {
                     char *modo;
                     bool e2;
                     printf("Exportar:\n");
                     printf("1 - Somente o autômato atual (resultado)\n");
-                    printf("2 - Ambos (automato1/resultado + automato2) [2]: ");
+                    printf("2 - Ambos (automato1/resultado + automato2) [2]\n");
+                    if (tem_originais)
+                        printf("3 - Originais + resultado (automato1 original + automato2 original + resultado atual)\n");
+                    printf("Escolha [2]: ");
                     fflush(stdout);
                     modo = read_line(stdin, &e2);
                     if (modo) {
                         trim_inplace(modo);
                         if (strcmp(modo, "1") == 0)
-                            ambos = false;
+                            escolha_export = 1;
+                        else if (strcmp(modo, "3") == 0 && tem_originais)
+                            escolha_export = 3;
                         free(modo);
                     }
                 }
@@ -707,7 +747,11 @@ static void menu_principal(const char *entrada_inicial,
                         free(caminho);
                         caminho = xstrdup("af_exportado.txt");
                     }
-                    exportar_afs(&a1, ambos ? &a2 : NULL, ambos, caminho);
+                    if (escolha_export == 3)
+                        exportar_originais_resultado(&orig1, &orig2, &a1, caminho);
+                    else
+                        exportar_afs(&a1, escolha_export == 2 ? &a2 : NULL,
+                                     escolha_export == 2, caminho);
                     free(caminho);
                 }
             }
@@ -766,6 +810,8 @@ static void menu_principal(const char *entrada_inicial,
 
     automaton_free(&a1);
     automaton_free(&a2);
+    automaton_free(&orig1);
+    automaton_free(&orig2);
 }
 
 static void mostrar_uso(void);

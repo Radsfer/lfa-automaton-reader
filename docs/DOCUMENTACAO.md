@@ -294,8 +294,9 @@ caminho `.json`.
   `resultado.json`, no formato de resultado (sem `descricao`);
 - `E` (“Exportar AF(s)”) grava os AFs atuais em TXT no caminho
   informado. Com dois autômatos, pergunta se exporta somente o atual
-  (resultado) ou ambos; “ambos” cria as seções `AUTOMATO 1` e
-  `AUTOMATO 2`.
+  (resultado), ambos ou os originais + resultado; “ambos” cria as seções
+  `AUTOMATO 1` e `AUTOMATO 2`; “originais + resultado” cria também
+  `RESULTADO — automato1 atual`.
 
 ## 8. Interfaces
 
@@ -402,7 +403,7 @@ das mensagens.
 | REQ-FUNC-014 (exportar AFs em TXT) | `salvar_automata_txt`, `E`, `-e` | `test_c_extras.py` exportação TXT |
 | REQ-FUNC-015 (`descricao`) | parser + `Automaton.description` + `automaton_print` + TXT | `descricao.json`, `test_c_extras.py` |
 | REQ-DES-001 (C) | todo o projeto | build/testes |
-| REQ-DES-002 (suíte de testes) | testes automatizados do projeto | 226 verificações do C |
+| REQ-DES-002 (suíte de testes) | testes automatizados do projeto | 227 verificações do C |
 | REQ-CONF-001 (prazo) | — | entrega |
 
 ## 12. Limitações e decisões

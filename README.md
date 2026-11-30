@@ -81,6 +81,7 @@ No `E`, quando houver `automato2`, o menu pergunta:
 ```text
 1 - Somente o autômato atual (resultado)
 2 - Ambos (automato1/resultado + automato2) [2]
+3 - Originais + resultado (automato1 original + automato2 original + resultado atual)
 ```
 
 Cada operação de transformação grava `resultado.json`, mostra o autômato e
@@ -260,8 +261,9 @@ Há três formas de gravar:
 - **`E` / `-e`**: **exporta os AFs atuais sem transformação em TXT**:
   - um autômato: uma seção com `Alfabeto`, `Estados`, `Estados Iniciais`,
     `Estados Finais` e `Transições`;
-  - dois: o menu `E` pergunta se exporta somente o atual (resultado) ou ambos;
-    em `-e`/CLI, grava as seções `AUTOMATO 1` e `AUTOMATO 2`.
+  - dois: o menu `E` pergunta se exporta somente o atual (resultado), ambos
+    ou os originais + resultado; em `-e`/CLI, grava as seções `AUTOMATO 1`
+    e `AUTOMATO 2`.
   - o campo `descricao`, quando presente, é impresso na seção.
 
 Formato do TXT (o mesmo da tela):
@@ -359,8 +361,8 @@ A suíte é independente e usa os fixtures locais:
 | Parser (`testar_leitor.c`) | **39** casos |
 | Operações (`test_srs.py`) | **107** |
 | Autômatos do ano passado (`test_ano_passado.py`) | **42** |
-| Extras do C (`test_c_extras.py`) | **38** |
-| **Total** | **226** |
+| Extras do C (`test_c_extras.py`) | **39** |
+| **Total** | **227** |
 
 A camada de operações compara a **linguagem** do autômato resultante com a
 esperada para todas as palavras até um limite, além de determinismo,
@@ -376,7 +378,7 @@ Resultado esperado:
 ```text
 Todos os 107 testes passaram.
 Todos os 42 testes passaram.
-Todos os 38 testes extras do C passaram.
+Todos os 39 testes extras do C passaram.
 Testes de leitura: 39/39 OK.
 ```
 

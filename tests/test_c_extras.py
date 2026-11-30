@@ -113,6 +113,18 @@ def testar_exportacao(tmp):
               "AF(s) exportado(s)" in txt and "AUTOMATO 2" not in txt,
               txt[:300])
 
+    originais = tmp / "export_originais_resultado.txt"
+    entrada_originais = (f"{ENTRADA_BIN}\nE\n3\n{originais}\n0\n")
+    r = rodar([], entrada_originais)
+    ok3 = r.returncode == 0 and originais.exists()
+    if ok3:
+        txt = originais.read_text(encoding="utf-8")
+        ok3 = ("AUTOMATO 1 — original" in txt and
+               "AUTOMATO 2 — original" in txt and
+               "RESULTADO — automato1 atual" in txt)
+    check("exportar menu E grava originais + resultado", ok3,
+          r.stdout + r.stderr)
+
 
 def testar_descricao(tmp):
     saida = tmp / "descricao_export.txt"
