@@ -400,7 +400,9 @@ O estudo de explosão algorítmica (NFA→AFD, produto e minimização) está em
 │   ├── ALGORITMOS.md          algoritmos, complexidade e corretude
 │   ├── TESTES.md              matriz de casos e resultados
 │   ├── SRS_TRABALHO_LFA_v1.0.md
-│   └── REQ-FUNC-001.md
+│   └── requisitos/
+│       ├── README.md
+│       └── REQ-*.md
 ├── src/
 │   ├── tipos.h                estruturas dinâmicas e Automaton
 │   ├── utilidades.c/.h        vetores, autômato, fecho-λ, movimentos
@@ -453,3 +455,4 @@ O estudo de explosão algorítmica (NFA→AFD, produto e minimização) está em
 - [Testes](docs/TESTES.md) — todos os casos, fixtures, contagens e ambientes.
 - [Casos difíceis](casos_dificeis/RELATORIO.md) — explosão NFA→AFD, produto e minimização.
 - [SRS](docs/SRS_TRABALHO_LFA_v1.0.md) — requisitos atualizados para C; revisão 1.1 por Luiza Magalhães Miranda.
+- [Fichas de requisitos](docs/requisitos/README.md) — 18 fichas individuais (REQ-FUNC, REQ-DES e REQ-CONF).

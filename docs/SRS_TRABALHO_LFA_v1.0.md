@@ -129,7 +129,7 @@ Estudantes e avaliador da disciplina, com conhecimento de teoria de autômatos e
 Alocação por módulo C; a suíte de testes automatizados cobre o comportamento esperado (TBD-007). Nenhum requisito adiado para versões futuras.
 
 ### 2.7 Requisitos Especificados (Specified Requirements)
-Os requisitos estão na seção 3 e na ficha individual `docs/REQ-FUNC-001.md`; a identificação única é `REQ-[CATEGORIA]-[NNN]`.
+Os requisitos estão na seção 3 e em fichas individuais em `docs/requisitos/`; a identificação única é `REQ-[CATEGORIA]-[NNN]`. O índice das fichas está em [`docs/requisitos/README.md`](requisitos/README.md).
 
 ---
 
@@ -218,6 +218,9 @@ Formato de entrada e saída conforme [REF-001] (REQ-FUNC-001 e REQ-FUNC-012). Pr
 | REQ-CONF-001 | Inspeção / Revisão | a submissão ocorre em até 19/11/2026 |
 
 Autômato de referência para os testes: A1 do quadro. Ele aceita as palavras terminadas em "a" ou em "ab".
+
+As fichas individuais, com critérios de aceitação e casos de teste, estão no
+[índice de requisitos](requisitos/README.md).
 
 ---
 

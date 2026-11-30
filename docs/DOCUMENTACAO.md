@@ -430,4 +430,4 @@ das mensagens.
 - [Algoritmos](ALGORITMOS.md)
 - [Testes](TESTES.md)
 - [SRS](SRS_TRABALHO_LFA_v1.0.md)
-- [Ficha REQ-FUNC-001](REQ-FUNC-001.md)
+- [Índice de requisitos](requisitos/README.md) — fichas individuais REQ-FUNC, REQ-DES e REQ-CONF.
