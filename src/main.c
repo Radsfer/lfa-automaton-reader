@@ -687,7 +687,7 @@ static void menu_principal(const char *entrada_inicial,
                     bool e2;
                     printf("Exportar:\n");
                     printf("1 - Somente o autômato atual (resultado)\n");
-                    printf("2 - Ambos (automato1 + automato2) [2]: ");
+                    printf("2 - Ambos (automato1/resultado + automato2) [2]: ");
                     fflush(stdout);
                     modo = read_line(stdin, &e2);
                     if (modo) {

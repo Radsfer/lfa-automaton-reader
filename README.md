@@ -80,7 +80,7 @@ No `E`, quando houver `automato2`, o menu pergunta:
 
 ```text
 1 - Somente o autômato atual (resultado)
-2 - Ambos (automato1 + automato2) [2]
+2 - Ambos (automato1/resultado + automato2) [2]
 ```
 
 Cada operação de transformação grava `resultado.json`, mostra o autômato e
