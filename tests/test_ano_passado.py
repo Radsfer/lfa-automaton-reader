@@ -131,10 +131,10 @@ def normalizar(a):
                 if isinstance(destinos, str):
                     destinos = [destinos]
                 for destino in destinos:
-                    trans.append((origem, destino, "&" if simbolo == "" else simbolo))
+                    trans.append((origem, destino, "λ" if simbolo == "" else simbolo))
 
     trans = [
-        (o, d, "&" if s in ("", "ε", "epsilon", "eps", "lambda") else s)
+        (o, d, "λ" if s in ("", "&", "λ", "ε", "epsilon", "eps", "lambda") else s)
         for o, d, s in trans
     ]
 
@@ -248,8 +248,8 @@ def testar_multi(tmp):
     check("multi op1: exatamente 1 inicial", len(a1["iniciais"]) == 1)
     inicial = a1["iniciais"][0]
     trans = tabela(a1)
-    check("multi op1: '&' para q0 e q1",
-          trans.get((inicial, "&"), set()) == {"q0", "q1"})
+    check("multi op1: 'λ' para q0 e q1",
+          trans.get((inicial, "λ"), set()) == {"q0", "q1"})
     comparar("multi op1: linguagem preservada", a1, a, ["a", "b"], 5)
 
     out2 = tmp / "multi_op2.json"
@@ -257,8 +257,8 @@ def testar_multi(tmp):
     check("multi op2: executa", r.returncode == 0, r.stdout + r.stderr)
     if r.returncode == 0:
         a2 = carregar_saida(out2)
-        check("multi op2: sem '&'",
-              not any(s == "&" for _, _, s in a2["transicoes"]))
+        check("multi op2: sem 'λ'",
+              not any(s == "λ" for _, _, s in a2["transicoes"]))
         comparar("multi op2: linguagem preservada", a2, a, ["a", "b"], 5)
 
         out3 = tmp / "multi_op3.json"
@@ -339,8 +339,8 @@ def testar_lambda(tmp):
         return
 
     a = carregar_saida(out)
-    check("lambda op2: sem '&'",
-          not any(s == "&" for _, _, s in a["transicoes"]))
+    check("lambda op2: sem 'λ'",
+          not any(s == "λ" for _, _, s in a["transicoes"]))
     print(f"  resultado: finais={a['finais']}")
     comparar("lambda op2: linguagem = AFN-lambda de entrada",
              a, entrada, ["0", "1", "2"], 4)

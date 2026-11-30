@@ -146,7 +146,7 @@ O formato principal é o do SRS:
     "transicoes": [
       ["Q0", "Q1", "a"],
       ["Q1", "Q2", "b"],
-      ["Q1", "Q2", "&"]
+      ["Q1", "Q2", "λ"]
     ]
   },
   "automato2": { }
@@ -156,7 +156,7 @@ O formato principal é o do SRS:
 - A transição é `[origem, destino, símbolo]` — **destino antes do símbolo**.
 - `automato2` é opcional nas operações 1–5 e 9; obrigatório nas 6–8.
   `"automato2": {}` é tratado como ausente.
-- O lambda é `&`; também são aceitos `ε`, `epsilon`, `eps` e `lambda`.
+- O lambda é `λ`; também são aceitos `&`, `ε`, `epsilon`, `eps` e `lambda` como aliases de entrada.
 - O parser aceita os aliases `estadosI`/`estadosF`, `alfabet0`, o formato
   plano/legado e transições em objeto (`{"origem": ..., "destino": ...,
   "simbolo": ...}`), além do array.
@@ -246,7 +246,7 @@ Exemplo de entrada com descrição e exportação:
     "estados": ["Q0", "Q1", "Q2"],
     "estados_iniciais": ["Q0"],
     "estados_finais": ["Q2"],
-    "transicoes": [["Q0", "Q1", "a"], ["Q1", "Q2", "b"], ["Q1", "Q2", "&"]]
+    "transicoes": [["Q0", "Q1", "a"], ["Q1", "Q2", "b"], ["Q1", "Q2", "λ"]]
   }
 }
 ```
@@ -266,8 +266,8 @@ Resumo; detalhes em [`docs/ALGORITMOS.md`](docs/ALGORITMOS.md).
 
 | Operação | Algoritmo |
 |---|---|
-| 1. multiestado inicial → AFN-λ | novo estado inicial + transições `&` para cada inicial antigo |
-| fecho-λ | BFS/pilha sobre transições `&` |
+| 1. multiestado inicial → AFN-λ | novo estado inicial + transições `λ` para cada inicial antigo |
+| fecho-λ | BFS/pilha sobre transições `λ` |
 | 2. AFN-λ → AFN | fecho-λ de cada estado; composição de transições; finais e iniciais pelo fecho |
 | 3. AFN → AFD | construção de subconjuntos (powerset), somente subconjuntos alcançáveis; estado `∅` para transições ausentes |
 | 4. minimização | remoção de inalcançáveis por BFS + tabela de distinguibilidade/partição |

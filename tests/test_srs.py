@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Testes de ponta a ponta do trabalho de LFA (implementação C).
 
-Cobre o parser (formato do SRS, aliases e lambda "&") e as 9 operações.
+Cobre o parser (formato do SRS, aliases e lambda "λ") e as 9 operações.
 Para cada operação de transformação, o autômato resultante é simulado e a
 linguagem é comparada com a esperada para todas as palavras até um tamanho.
 """
@@ -19,7 +19,7 @@ RAIZ = BASE.parent
 BIN = Path(os.environ.get("AUTOMATOS_BIN", str(RAIZ / "src" / "automatos")))
 CASOS = BASE / "casos_srs"
 
-EPSILON = {"&", "ε", "epsilon", "eps", "lambda"}
+EPSILON = {"λ", "&", "ε", "epsilon", "eps", "lambda"}
 
 falhas = []
 total = 0
@@ -51,7 +51,7 @@ def normalizar_transicoes(transicoes):
             raise ValueError(f"transição inválida: {t!r}")
         origem, destino, simbolo = t
         if simbolo in EPSILON:
-            simbolo = "&"
+            simbolo = "λ"
         saida.append((origem, destino, simbolo))
     return saida
 
@@ -96,7 +96,7 @@ def fecho_lambda(estados, trans):
     pilha = list(estados)
     while pilha:
         atual = pilha.pop()
-        for destino in trans.get((atual, "&"), set()):
+        for destino in trans.get((atual, "λ"), set()):
             if destino not in fecho:
                 fecho.add(destino)
                 pilha.append(destino)
@@ -168,7 +168,7 @@ def alcancaveis(automato):
 
 
 def tem_simbolo_lambda(automato):
-    return any(simbolo == "&" for _, _, simbolo in automato["transicoes"])
+    return any(simbolo == "λ" for _, _, simbolo in automato["transicoes"])
 
 
 def verificar_schema(nome, caminho):
@@ -193,8 +193,8 @@ def testar_parser():
           and len(a1["iniciais"]) == 1 and len(a1["finais"]) == 1)
     check("parse: 5 triplas de transição", len(a1["transicoes"]) == 5,
           repr(a1["transicoes"]))
-    check("parse: lambda '&' reconhecido",
-          ("Q1", "Q2", "&") in a1["transicoes"])
+    check("parse: lambda 'λ' reconhecido",
+          ("Q1", "Q2", "λ") in a1["transicoes"])
 
     binario = carregar_automato(CASOS / "a1_a2.json", "automato2")
     check("parse: automato2 carregado",
@@ -203,7 +203,7 @@ def testar_parser():
     legado = carregar_automato(RAIZ / "automatos" / "automato_afne.json")
     check("parse: formato plano legado (estadosI/estadosF/ε)",
           legado["iniciais"] == ["Q0"] and len(legado["estados"]) == 4
-          and any(s == "&" for _, _, s in legado["transicoes"]))
+          and any(s == "λ" for _, _, s in legado["transicoes"]))
 
     for arquivo, trechos in [
         ("bad_state.json", ["transicoes", "Q9"]),
@@ -228,8 +228,8 @@ def testar_operacao_1(tmp):
     check("op1: exatamente 1 estado inicial", len(a["iniciais"]) == 1)
     inicial = a["iniciais"][0]
     trans = tabela(a)
-    check("op1: transições '&' para Q0 e Q1",
-          trans.get((inicial, "&"), set()) == {"Q0", "Q1"})
+    check("op1: transições 'λ' para Q0 e Q1",
+          trans.get((inicial, "λ"), set()) == {"Q0", "Q1"})
     verificar_linguagem("op1: linguagem preservada", a,
                         lambda w: len(w) > 0, ["a", "b"])
 
@@ -241,7 +241,7 @@ def testar_operacao_2(tmp):
     if r.returncode != 0:
         return
     a = carregar_saida(saida)
-    check("op2: nenhuma transição '&'", not tem_simbolo_lambda(a))
+    check("op2: nenhuma transição 'λ'", not tem_simbolo_lambda(a))
     check("op2: Q1 é final", "Q1" in a["finais"])
     check("op2: aceita a, ba e ab",
           aceita(a, "a") and aceita(a, "ba") and aceita(a, "ab"))
@@ -491,13 +491,13 @@ def testar_schema_saidas(tmp):
                 continue
         verificar_schema(nome, caminho)
 
-    # op1 deve manter '&' no JSON de saída
+    # op1 deve manter 'λ' no JSON de saída
     saida = tmp / "op1_schema.json"
     r = rodar("1", CASOS / "multi.json", saida)
     if r.returncode == 0:
         data = json.loads(saida.read_text(encoding="utf-8"))
         simbolos = [t[2] for t in data["transicoes"]]
-        check("schema JSON: op1 contém '&'", "&" in simbolos, str(simbolos))
+        check("schema JSON: op1 contém 'λ'", "λ" in simbolos, str(simbolos))
 
 
 
@@ -618,7 +618,7 @@ def testar_entradas_usuario(tmp):
     if r.returncode == 0:
         a = carregar_saida(out2)
         check("usuário palavras op2: sem lambda",
-              not any(s == "&" for _, _, s in a["transicoes"]))
+              not any(s == "λ" for _, _, s in a["transicoes"]))
         verificar_linguagem("usuário palavras op2: linguagem de A1", a,
                             lambda w: w.endswith("a") or w.endswith("ab"),
                             ["a", "b"], 5)

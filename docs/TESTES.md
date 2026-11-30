@@ -103,7 +103,7 @@ completude, alcançabilidade e schema.
 ### 3.1 Parser e validação
 
 - A1: 3 estados, 2 símbolos, 1 inicial, 1 final, 5 triplas;
-- lambda `&` reconhecido;
+- lambda `λ` reconhecido;
 - `automato2` carregado;
 - formato plano legado (`estadosI`/`estadosF`/`ε`);
 - erros `bad_state`, `bad_symbol` e `no_a1`.
@@ -112,8 +112,8 @@ completude, alcançabilidade e schema.
 
 | Operação | Casos principais |
 |---|---|
-| 1 | multi-inicial → um novo inicial com `&` para Q0 e Q1; mesma linguagem |
-| 2 | sem `&`; finais Q1/Q2; palavras `a`, `ba`, `ab` |
+| 1 | multi-inicial → um novo inicial com `λ` para Q0 e Q1; mesma linguagem |
+| 2 | sem `λ`; finais Q1/Q2; palavras `a`, `ba`, `ab` |
 | 3 | AFD determinístico, completo, apenas alcançáveis; linguagem preservada |
 | 4 | remove inalcançável; minimiza; linguagem preservada |
 | 5 | palavra vazia, aceitas/rejeitadas, escolha entre automato1/automato2 |
@@ -145,7 +145,7 @@ script para o modelo do SRS (o produto não aceita o formato antigo).
 |---|---|
 | `multi.json` | multi-inicial; minimização; linguagem; palavras `b`/`ab` aceitas e `a`/`ba`/`bb` rejeitadas |
 | `afn-toafd.json` | AFN→AFD; determinístico; completo; 3 estados; linguagem = AFN de entrada e AFD esperado; **isomorfismo** com o esperado |
-| `lambda-toafn.json` | AFN-λ→AFN; sem `&`; linguagem = original e esperado; transições iguais; finais esperados contidos nos nossos; AFN→AFD |
+| `lambda-toafn.json` | AFN-λ→AFN; sem `λ`; linguagem = original e esperado; transições iguais; finais esperados contidos nos nossos; AFN→AFD |
 | `afn-minimizado.json` | aluno 7 estados × professor 4; linguagem; minimização para 4; alcançáveis; isomorfismo com `automatoProfessor`; professor minimizado |
 
 O caso `lambda-toafn` é o conhecido: nosso resultado tem finais `q1, q2` e o
@@ -201,7 +201,7 @@ subconjunto.
 Comandos:
 
 ```bash
-make clean && make && make test
+make clean λλ make λλ make test
 
 # ASan
 make asan

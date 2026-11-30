@@ -550,7 +550,9 @@ static bool ascii_equal_ci(const char *a, const char *b) {
 bool epsilon_is(const char *s) {
     char *t = trim_dup(s);
     bool r;
-    if (strcmp(t, EPSILON) == 0 || strcmp(t, "ε") == 0) {
+    if (strcmp(t, EPSILON) == 0 || strcmp(t, "&") == 0 ||
+        strcmp(t, "ε") == 0 || strcmp(t, "λ") == 0 ||
+        strcmp(t, "Λ") == 0) {
         free(t);
         return true;
     }

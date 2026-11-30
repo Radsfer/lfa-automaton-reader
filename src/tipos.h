@@ -5,7 +5,7 @@
 #include <stdbool.h>
 
 /* Símbolo lambda usado internamente e na saída. */
-#define EPSILON "&"
+#define EPSILON "λ"
 
 typedef struct {
     char **items;
@@ -22,7 +22,7 @@ typedef struct {
 /* Uma transição agrupada: origem --símbolo--> destinos. */
 typedef struct {
     size_t origin;      /* índice em states */
-    char *symbol;       /* nome do símbolo (ou "&") */
+    char *symbol;       /* nome do símbolo (ou "λ") */
     IndexVec dests;     /* índices em states */
 } Transition;
 

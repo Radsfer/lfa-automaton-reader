@@ -15,8 +15,8 @@ referem aos arquivos em `../src/`.
   - `transitions`: para cada `(origem, símbolo)`, um vetor de índices de
     destino (permite AFN/AFN-λ);
   - `description`: metadado opcional, fora da semântica.
-- `&` é o lambda interno; `ε`, `epsilon`, `eps` e `lambda` são normalizados
-  para `&` na leitura.
+- `λ` é o lambda interno; `&`, `ε`, `epsilon`, `eps` e `lambda` são
+  normalizados para `λ` na leitura.
 - O fecho-λ é a base das operações 2, 3 e 5.
 
 ## 1. Parser JSON (leitura)
@@ -51,21 +51,21 @@ como string e não altera a estrutura do autômato.
 ## 2. Fecho-λ
 
 **Objetivo:** `fecho(q)` = estados alcançáveis de `q` usando zero ou mais
-transições `&`.
+transições `λ`.
 
 **Passos (`automaton_epsilon_closure`):**
 
 1. Inserir os estados de partida no conjunto `out` e na pilha.
 2. Enquanto a pilha não estiver vazia:
    - retirar `q`;
-   - para cada transição de `q` com símbolo `&`, inserir cada destino em
+   - para cada transição de `q` com símbolo `λ`, inserir cada destino em
      `out` e na pilha, se ainda não estiver.
 3. Retornar `out`.
 
 **Complexidade:** O(V + E_λ) por fecho, onde V = estados e E_λ = transições λ.
 
 **Corretude:** BFS/DFS sobre o grafo de transições λ; todo estado alcançável
-por um caminho de `&` é inserido, e só esses.
+por um caminho de `λ` é inserido, e só esses.
 
 ## 3. Operação 1 — multiestado inicial → AFN-λ
 
@@ -76,7 +76,7 @@ por um caminho de `&` é inserido, e só esses.
 **Passos:**
 
 1. Criar um estado novo `Q0_novo` (nome único).
-2. Para cada inicial antigo `q`, adicionar `Q0_novo --&--> q`.
+2. Para cada inicial antigo `q`, adicionar `Q0_novo --λ--> q`.
 3. Substituir o conjunto de iniciais por `{Q0_novo}`.
 
 **Complexidade:** O(N).
@@ -89,7 +89,7 @@ não há o que unificar.
 
 **Função:** `automato_afne_para_afn`.
 
-**Entrada:** AFN-λ (com pelo menos uma transição `&`).
+**Entrada:** AFN-λ (com pelo menos uma transição `λ`).
 
 **Passos:**
 
@@ -99,7 +99,7 @@ não há o que unificar.
      `q --a--> s` para todo `s ∈ fecho(r)`.
 3. Finais: `q` é final se `fecho(q)` contém algum final original.
 4. Iniciais: união dos fechos dos iniciais originais.
-5. Não copiar transições `&`.
+5. Não copiar transições `λ`.
 
 **Complexidade:** O(n · (n + m_λ) + n · |Σ| · ...), limitada por
 O(n²·|Σ| + n·m) com as estruturas usadas; memória O(n²) no pior caso.
@@ -118,7 +118,7 @@ finais é o nosso.
 
 **Função:** `automato_afn_para_afd`.
 
-**Entrada:** AFN sem transições `&`.
+**Entrada:** AFN sem transições `λ`.
 
 **Passos:**
 

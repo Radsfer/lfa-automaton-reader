@@ -63,7 +63,7 @@ typedef struct { size_t *items; size_t count, cap; } IndexVec;
 
 typedef struct {
     size_t origin;      /* índice em states */
-    char *symbol;       /* nome do símbolo, ou "&" */
+    char *symbol;       /* nome do símbolo, ou "λ" */
     IndexVec dests;     /* índices em states */
 } Transition;
 
@@ -87,7 +87,7 @@ Decisões:
 - **Estados e símbolos são strings** (`StrVec`), preservando nomes como
   `Q0`, `q,0` e `,`;
 - **Transições usam índices** de estado e o **nome do símbolo**, para permitir
-  `&` (que não pertence ao alfabeto) sem um índice artificial;
+  `λ` (que não pertence ao alfabeto) sem um índice artificial;
 - uma transição é **agrupada** por `(origem, símbolo)` e contém vários
   destinos, o que atende AFN/AFN-λ e simplifica a saída em triplas;
 - `initials`/`finals` são índices, não nomes, para evitar comparações
@@ -183,7 +183,7 @@ Isso permite nomes/símbolos como `ε`, `"q,0"` e `","`.
   `estados_finais`, `transicoes`;
 - estado inicial/final existente em `estados`;
 - origem e destino de cada transição existentes;
-- símbolo da transição no alfabeto, ou lambda (`&` e aliases);
+- símbolo da transição no alfabeto, ou lambda (`λ`; `&`, `ε`, `epsilon`, `eps` e `lambda` são aliases);
 - pelo menos um estado inicial;
 - estados/símbolos não vazios;
 - limites de memória do sistema (sem limite fixo de estados).
@@ -216,9 +216,9 @@ As operações são implementadas em `conversores.c`:
 
 | Op. | Função | Entrada | Resultado |
 |---|---|---|---|
-| 1 | `automato_multi_para_afne` | AFN com ≥2 iniciais | AFN-λ com um novo inicial e `&` para cada inicial antigo |
-| 2 | `automato_afne_para_afn` | AFN-λ | AFN sem `&`, finais/iniciais ajustados pelo fecho-λ |
-| 3 | `automato_afn_para_afd` | AFN sem `&` | AFD por subconjuntos, estados alcançáveis e `∅` quando falta transição |
+| 1 | `automato_multi_para_afne` | AFN com ≥2 iniciais | AFN-λ com um novo inicial e `λ` para cada inicial antigo |
+| 2 | `automato_afne_para_afn` | AFN-λ | AFN sem `λ`, finais/iniciais ajustados pelo fecho-λ |
+| 3 | `automato_afn_para_afd` | AFN sem `λ` | AFD por subconjuntos, estados alcançáveis e `∅` quando falta transição |
 | 4 | `automato_minimizar` | AFD | AFD mínimo (inalcançáveis removidos + estados equivalentes unidos) |
 | 6 | `automato_produto` | dois AFDs | AFD da união |
 | 7 | `automato_produto` | dois AFDs | AFD da interseção |
