@@ -452,4 +452,4 @@ O estudo de explosão algorítmica (NFA→AFD, produto e minimização) está em
   de corretude.
 - [Testes](docs/TESTES.md) — todos os casos, fixtures, contagens e ambientes.
 - [Casos difíceis](casos_dificeis/RELATORIO.md) — explosão NFA→AFD, produto e minimização.
-- [SRS](docs/SRS_TRABALHO_LFA_v1.0.md) — requisitos atualizados para C.
+- [SRS](docs/SRS_TRABALHO_LFA_v1.0.md) — requisitos atualizados para C; revisão 1.1 por Luiza Magalhães Miranda.

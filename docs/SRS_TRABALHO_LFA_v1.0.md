@@ -2,9 +2,12 @@
 
 > **Norma de referência:** ISO/IEC/IEEE 29148:2018  
 > **Projeto:** Trabalho de Linguagens Formais e Autômatos — Manipulação de Autômatos Finitos  
-> **Versão:** 1.0  
-> **Data:** 07/11/2026  
+> **Versão:** 1.1  
+> **Data:** 29/11/2026  
 > **Integrantes:** Luiza Magalhães Miranda e Rafael Adolfo Silva Ferreira
+
+> **Revisão 1.1 (29/11/2026):** Luiza Magalhães Miranda — responsável pela
+> revisão e atualização da SRS para a entrega final em C.
 
 ---
 
@@ -13,6 +16,7 @@
 | Versão | Data | Autor | Alterações |
 |--------|------|-------|------------|
 | 1.0 | 07/11/2026 | Rafael Adolfo Silva Ferreira | Rascunho inicial |
+| 1.1 | 29/11/2026 | Luiza Magalhães Miranda | Revisão para a entrega final em C: consistência com a implementação, testes, lambda `λ`, exportação TXT, `descricao` e referências internas |
 
 ---
 
