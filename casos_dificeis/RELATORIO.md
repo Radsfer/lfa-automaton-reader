@@ -1,5 +1,8 @@
 # Casos difíceis para os algoritmos
 
+> **Autoria:** Rafael Adolfo Silva Ferreira e Luiza Magalhães Miranda.
+
+
 Estudo complementar da entrega. Nenhum código de produção foi alterado.
 
 ## Referências usadas

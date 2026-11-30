@@ -1,5 +1,8 @@
 # Casos e resultados dos testes
 
+> **Autoria:** Rafael Adolfo Silva Ferreira e Luiza Magalhães Miranda.
+
+
 Este documento lista a suíte deste projeto, os casos cobertos, os
 fixtures e os resultados esperados. A fonte de verdade continua sendo o código
 em `tests/`; aqui está o mapa completo.

@@ -1,5 +1,8 @@
 # Índice de Requisitos
 
+> **Autoria:** Rafael Adolfo Silva Ferreira e Luiza Magalhães Miranda.
+
+
 Fichas individuais dos requisitos da SRS 1.1, em `docs/requisitos/`.
 
 | ID | Nome | Tipo | Status | Ficha |

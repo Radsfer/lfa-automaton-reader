@@ -1,5 +1,8 @@
 # Algoritmos utilizados
 
+> **Autoria:** Rafael Adolfo Silva Ferreira e Luiza Magalhães Miranda.
+
+
 Este documento descreve os algoritmos da implementação em C, com a ideia,
 os passos, a complexidade e o argumento de corretude. Os nomes de funções se
 referem aos arquivos em `../src/`.
