@@ -35,7 +35,7 @@ Este documento especifica os requisitos do sistema de manipulação de autômato
 
 | Referência | Título | Versão | Data | Fonte |
 |------------|--------|--------|------|-------|
-| [REF-001] | Foto do quadro: formato de entrada, linguagens extra e prazo (trab-lfa.jpeg) | — | — | Disciplina |
+| [REF-001] | Foto do quadro: formato de entrada e prazo (trab-lfa.jpeg) | — | — | Disciplina |
 | [REF-002] | Foto do quadro: lista das 9 operações (trab-lfa-how.jpeg) | — | — | Disciplina |
 | [REF-003] | ISO/IEC/IEEE 29148:2018 | 2018 | 2018 | ISO/IEC/IEEE |
 
@@ -97,7 +97,7 @@ Cada transição tem a forma [origem, destino, símbolo]. "automato2" é opciona
 Não aplicável.
 
 #### 2.1.6 Restrições de Memória
-As estruturas são dinâmicas e não há limite fixo de estados ou transições. Entradas com crescimento exponencial podem consumir tempo e memória; os casos medidos estão em `casos_dificeis/RELATORIO.md`.
+As estruturas são dinâmicas e não há limite fixo de estados ou transições. Entradas com crescimento exponencial podem consumir tempo e memória; os casos medidos estão em [RELATORIO](../casos_dificeis/RELATORIO.md).
 
 #### 2.1.7 Operações
 Menu interativo e execução não interativa por operação, com leitura de arquivo JSON e gravação do resultado.
@@ -141,7 +141,7 @@ Os requisitos estão na seção 3 e em fichas individuais em `docs/requisitos/`;
 | Arquivo de entrada | Fornecer "automato1" e, opcionalmente, "automato2" | Usuário | JSON (seção 2.1.4) |
 | Palavras de teste | Palavras a verificar | Usuário | terminal (λ ou <vazio>) ou TXT, uma palavra por linha |
 | Arquivo de saída | Autômato resultante | Usuário | JSON, mesmos campos da entrada |
-| Exportação de AFs | AF(s) atual(is), sem transformação | Usuário | TXT legível (uma ou duas seções) |
+| Exportação de AFs | AF(s) atual(is), sem transformação | Usuário | TXT legível (uma, duas ou três seções no menu E) |
 | Descrição | Metadado textual opcional por autômato | Usuário | string JSON; impressa no resultado/exportação TXT |
 | Mensagens de erro | Informar entrada inválida | Usuário | Texto |
 
@@ -171,7 +171,7 @@ Sequência de operações: validar (FUNC-002) antes de qualquer operação; conv
 O sistema deve oferecer menu textual com opções numéricas e letras, entrada de palavras pelo terminal ou TXT, mensagens de erro com campo e, quando aplicável, linha/coluna, e exportação TXT legível.
 
 ### 3.4 Requisitos de Desempenho
-Não há limite fixo de estados ou transições; as estruturas são dinâmicas. Operações de determinação, produto e minimização podem crescer exponencialmente ou quadraticamente; os tempos medidos estão em `casos_dificeis/RELATORIO.md`.
+Não há limite fixo de estados ou transições; as estruturas são dinâmicas. Operações de determinação, produto e minimização podem crescer exponencialmente ou quadraticamente; os tempos medidos estão em [RELATORIO](../casos_dificeis/RELATORIO.md).
 
 ### 3.5 Requisitos Lógicos de Banco de Dados
 Não aplicável.

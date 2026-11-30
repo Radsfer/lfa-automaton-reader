@@ -114,9 +114,9 @@ make run automatos/srs_a1_a2.json palavras.txt
 ```bash
 # operações 2, 3, 4 e 9 (uma operação por execução)
 ./src/automatos 2 automatos/srs_a1.json saida.json
-./src/automatos 3 automatos/srs_a1.json saida.json
-./src/automatos 4 automatos/srs_a1.json saida.json
-./src/automatos 9 automatos/srs_a1.json saida.json
+./src/automatos 3 automatos/srs_min.json saida.json
+./src/automatos 4 automatos/srs_min.json saida.json
+./src/automatos 9 automatos/srs_min.json saida.json
 
 # operações binárias 6, 7 e 8
 ./src/automatos 6 automatos/srs_a1_a2.json uniao.json
@@ -354,7 +354,7 @@ Resumo; detalhes em [`docs/ALGORITMOS.md`](docs/ALGORITMOS.md).
 | 6–8. união/interseção/diferença | produto cartesiano de AFDs completados com estado de erro sobre a união dos alfabetos |
 | 9. complemento | completar o AFD com estado de erro e inverter os finais |
 | parser | descida recursiva com scanner, strings/escapes, arrays/objetos e validação |
-| exportação | TXT com uma ou duas seções, `descricao` e transições |
+| exportação | TXT com uma, duas ou três seções (menu E), `descricao` e transições |
 
 As estruturas são dinâmicas (`StrVec`, `IndexVec`, `TransVec`), sem limite
 estático de 50 estados.

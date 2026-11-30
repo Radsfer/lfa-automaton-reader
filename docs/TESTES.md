@@ -29,7 +29,7 @@ Resultado esperado:
 Todos os 107 testes passaram.
 Todos os 42 testes passaram.
 Todos os 39 testes extras do C passaram.
-Testes de leitura: 39/39 OK.
+Testes de leitura: 41/41 OK.
 ```
 
 Total: **41 + 107 + 42 + 39 = 229**.
@@ -81,7 +81,7 @@ O harness aceita três modos:
 | `uma_linha.json` | JSON inteiro em **uma linha** |
 | `linhas_quebradas.json` | quebras/indentação estranhas, mas JSON válido |
 
-### 2.3 Casos inválidos (10 casos)
+### 2.3 Casos inválidos (12 casos)
 
 | Fixture | Trecho esperado |
 |---|---|
@@ -95,6 +95,8 @@ O harness aceita três modos:
 | `bad_state.json` | `Q9` |
 | `bad_symbol.json` | `não pertence ao alfabeto` |
 | `no_a1.json` | `automato1` |
+| `alfabeto_lambda.json` | símbolo reservado para lambda |
+| `chave_duplicada.json` | chave duplicada |
 
 ## 3. Camada 2 — operações (`test_srs.py`, 107 verificações)
 
@@ -119,7 +121,7 @@ completude, alcançabilidade e schema.
 | 2 | sem `λ`; finais Q1/Q2; palavras `a`, `ba`, `ab` |
 | 3 | AFD determinístico, completo, apenas alcançáveis; linguagem preservada |
 | 4 | remove inalcançável; minimiza; linguagem preservada |
-| 5 | palavra vazia, aceitas/rejeitadas, escolha entre automato1/automato2 |
+| 5 | palavra vazia, aceitas/rejeitadas, escolha entre atual/resultado, automato2 e automato1 original |
 | 6 | união: linguagem L1 ∪ L2 |
 | 7 | interseção: linguagem L1 ∩ L2 |
 | 8 | diferença: linguagem L1 − L2 |
@@ -213,7 +215,7 @@ subconjunto.
 Comandos:
 
 ```bash
-make clean λλ make λλ make test
+make clean && make && make test
 
 # ASan
 make asan
@@ -231,5 +233,5 @@ AUTOMATOS_BIN="$PWD/src/automatos_asan" ./tests/run_tests.sh
   teste não cobre símbolos multi-caractere (limitação conhecida), arquivos do
   formato antigo diretamente no produto, nem todos os JSONs malformados
   possíveis.
-- O parser é testado com os 39 fixtures; o campo `descricao` tem caso
+- O parser é testado com os 41 fixtures; o campo `descricao` tem caso
   dedicado.

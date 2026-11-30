@@ -24,7 +24,7 @@
 > O sistema deve converter um AFN-lambda em um AFN equivalente sem transições "λ", calculando o fecho-lambda de cada estado e ajustando transições e estados finais. Se não houver transições λ, deve devolver um AFN equivalente ao de entrada.
 
 ### Condições de Aplicação
-- O autômato contém transições λ.
+- O autômato é um AFN-λ; pode ou não conter transições λ.
 - A operação 2 é solicitada.
 - Se não houver λ, a operação é idempotente e devolve uma cópia equivalente.
 

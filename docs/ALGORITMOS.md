@@ -92,7 +92,7 @@ não há o que unificar.
 
 **Função:** `automato_afne_para_afn`.
 
-**Entrada:** AFN-λ (com pelo menos uma transição `λ`).
+**Entrada:** AFN-λ. Se não houver transições `λ`, a operação devolve uma cópia equivalente (identidade).
 
 **Passos:**
 
@@ -112,8 +112,8 @@ absorve os estados intermediários; a composição gera exatamente os destinos
 alcançáveis consumindo o mesmo símbolo. Um estado é final se pode chegar a
 um final por λ, que é a definição de final no AFN equivalente.
 
-**Observação:** o arquivo antigo de referência listava apenas `q1` como final
-em um caso onde `q2 --λ--> q1`; o resultado correto inclui `q2`, pois
+**Observação:** o fixture `tests/ano_passado/lambda-toafn.json` listava
+apenas `q1` como final em um caso onde `q2 --λ--> q1`; o resultado correto inclui `q2`, pois
 `fecho(q2)` contém `q1`. A linguagem é a mesma, mas o conjunto canônico de
 finais é o nosso.
 
@@ -248,9 +248,9 @@ caminho; inverter os finais troca aceitação por rejeição, ou seja,
 
 ## 10. Resultado JSON e exportação TXT
 
-**Funções:** `salvar_automato_json` (resultado de operação em JSON) e
-`salvar_automato_txt` / `salvar_automata_txt` (resultado `.txt` e exportação
-`E`/`-e` em TXT).
+**Funções:** `salvar_automato_json` (resultado de operação em JSON),
+`salvar_automato_txt` (resultado `.txt`), `salvar_automata_txt` (exportação
+`-e`) e `salvar_originais_resultado_txt` (menu `E` “originais + resultado”).
 
 - O resultado JSON de operação grava os cinco campos do SRS; as transições
   agrupadas são expandidas em triplas `[origem, destino, símbolo]`. Esse
@@ -259,7 +259,10 @@ caminho; inverter os finais troca aceitação por rejeição, ou seja,
   - `Descrição`, se houver;
   - `Alfabeto`, `Estados`, `Estados Iniciais`, `Estados Finais`;
   - `Transições` no formato `origem --símbolo--> destino`;
-  - uma seção para um autômato ou `AUTOMATO 1`/`AUTOMATO 2` para dois.
+  - uma seção para um autômato;
+  - duas seções `AUTOMATO 1`/`AUTOMATO 2` no `-e` com dois;
+  - três seções no menu `E` “originais + resultado”: as duas originais e
+    `RESULTADO — automato1 atual`.
 - A descrição é propagada para o resultado das operações e impressa no
   console/TXT; o JSON de operação permanece com cinco campos.
 - Strings JSON são escapadas (`"`, `\`, controles); o TXT imprime o texto
@@ -274,7 +277,7 @@ representa fielmente o autômato (estados, iniciais, finais e transições).
 
 | Operação | Complexidade | Memória |
 |---|---|---|
-| Parser | O(tamanho do arquivo) | O(autômato) |
+| Parser | O(tamanho do arquivo + triplas) | O(autômato) |
 | Fecho-λ | O(V + E_λ) por fecho | O(V) |
 | 1 multi→λ | O(N) | O(1) |
 | 2 λ→AFN | O(n²·\|Σ\| + n·m) aprox. | O(n²) |

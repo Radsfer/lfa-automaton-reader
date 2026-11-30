@@ -125,9 +125,11 @@ aplicar_operacao (conversores.c)
    │
    ▼
 escritorjson.c
-   ├─ salvar_automato_json: resultado plano de 5 campos
-   ├─ salvar_automato_json: resultado de operação em JSON
-   └─ salvar_automata_txt: exportação/resultado em TXT, com descricao
+   └─ salvar_automato_json: resultado plano de 5 campos
+escritortxt.c
+   ├─ salvar_automato_txt: resultado de operação em TXT
+   ├─ salvar_automata_txt: exportação -e com um ou dois autômatos
+   └─ salvar_originais_resultado_txt: menu E “originais + resultado”
 ```
 
 No menu, o resultado de uma transformação substitui o autômato atual, o que
@@ -219,7 +221,7 @@ As operações são implementadas em `conversores.c`:
 | Op. | Função | Entrada | Resultado |
 |---|---|---|---|
 | 1 | `automato_multi_para_afne` | AFN com ≥2 iniciais | AFN-λ com um novo inicial e `λ` para cada inicial antigo |
-| 2 | `automato_afne_para_afn` | AFN-λ | AFN sem `λ`, finais/iniciais ajustados pelo fecho-λ |
+| 2 | `automato_afne_para_afn` | AFN-λ ou AFN sem λ | AFN sem `λ`; sem λ, cópia equivalente |
 | 3 | `automato_afn_para_afd` | AFN sem `λ` | AFD por subconjuntos, estados alcançáveis e `∅` quando falta transição |
 | 4 | `automato_minimizar` | AFD | AFD mínimo (inalcançáveis removidos + estados equivalentes unidos) |
 | 6 | `automato_produto` | dois AFDs | AFD da união |
@@ -415,7 +417,7 @@ das mensagens.
 | REQ-FUNC-011 (complemento) | `automato_complemento` | `test_srs.py` op9 |
 | REQ-FUNC-012 (gravar resultado) | `salvar_automato_json` | schema/JSON nos testes |
 | REQ-FUNC-013 (`automato2` ausente) | `aplicar_operacao` | `test_srs.py` op6–8 |
-| REQ-FUNC-014 (exportar AFs em TXT) | `salvar_automata_txt`, `E`, `-e` | `test_c_extras.py` exportação TXT |
+| REQ-FUNC-014 (exportar AFs em TXT) | `salvar_automata_txt`, `salvar_originais_resultado_txt`, `E`, `-e` | `test_c_extras.py` exportação TXT |
 | REQ-FUNC-015 (`descricao`) | parser + `Automaton.description` + `automaton_print` + TXT | `descricao.json`, `test_c_extras.py` |
 | REQ-DES-001 (C) | todo o projeto | build/testes |
 | REQ-DES-002 (suíte de testes) | testes automatizados do projeto | 229 verificações do C |

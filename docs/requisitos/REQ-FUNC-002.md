@@ -26,7 +26,7 @@
 ### Condições de Aplicação
 - O autômato foi lido pelo parser.
 - A validação ocorre antes de qualquer operação.
-- O alfabeto não contém λ/alias e não há chaves duplicadas conhecidas.
+- Casos com λ/alias no alfabeto ou chaves duplicadas também são rejeitados.
 - A mensagem identifica campo e valor inválidos.
 
 ---

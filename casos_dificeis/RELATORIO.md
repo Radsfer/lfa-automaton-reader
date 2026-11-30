@@ -3,7 +3,7 @@
 > **Autoria:** Rafael Adolfo Silva Ferreira e Luiza Magalhães Miranda.
 
 
-Estudo complementar da entrega. Nenhum código de produção foi alterado.
+Estudo complementar da entrega; este documento não altera o código de produção.
 
 ## Referências usadas
 
