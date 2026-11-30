@@ -16,3 +16,4 @@ af_exportado.txt
 
 # macOS
 .DS_Store
+casos_dificeis/*_saida.json

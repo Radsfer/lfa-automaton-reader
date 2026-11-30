@@ -376,6 +376,12 @@ AUTOMATOS_BIN="$PWD/src/automatos_asan" ./tests/run_tests.sh
 
 A matriz completa de casos está em [`docs/TESTES.md`](docs/TESTES.md).
 
+## Casos difíceis
+
+O estudo de explosão algorítmica (NFA→AFD, produto e minimização) está em
+[`casos_dificeis/RELATORIO.md`](casos_dificeis/RELATORIO.md), com o gerador em
+[`casos_dificeis/gerar_e_medir.py`](casos_dificeis/gerar_e_medir.py).
+
 ## Estrutura da pasta
 
 ```text
