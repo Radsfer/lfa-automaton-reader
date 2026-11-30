@@ -777,13 +777,22 @@ static void menu_principal(const char *entrada_inicial,
                 } else if (tem_a2) {
                     char *escolha;
                     bool e2;
-                    printf("Testar no automato 1 ou 2? [1]: ");
+                    if (tem_originais)
+                        printf("Testar em qual autômato?\n"
+                               "1 - automato1 atual/resultado\n"
+                               "2 - automato2 original\n"
+                               "3 - automato1 original\n"
+                               "Escolha [1]: ");
+                    else
+                        printf("Testar no automato 1 ou 2? [1]: ");
                     fflush(stdout);
                     escolha = read_line(stdin, &e2);
                     if (escolha) {
                         trim_inplace(escolha);
                         if (strcmp(escolha, "2") == 0)
                             testar_automato_menu(&a2);
+                        else if (strcmp(escolha, "3") == 0 && tem_originais)
+                            testar_automato_menu(&orig1);
                         else
                             testar_automato_menu(&a1);
                         free(escolha);

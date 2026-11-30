@@ -162,6 +162,16 @@ No menu, a opção `5` pergunta:
 2 - Ler de arquivo TXT (use λ para a palavra vazia)
 ```
 
+Com dois autômatos, antes do teste o menu pergunta qual usar:
+
+```text
+1 - automato1 atual/resultado
+2 - automato2 original
+3 - automato1 original
+```
+
+A opção `3` só aparece quando há os dois autômatos carregados.
+
 ### Estrutura do TXT de palavras
 
 É um arquivo de texto simples, **uma palavra por linha**:
