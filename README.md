@@ -19,6 +19,7 @@ e grava os resultados de operação em JSON.
 - [Campo `descricao`](#campo-descricao)
 - [Algoritmos](#algoritmos)
 - [Testes](#testes)
+- [Casos difíceis](#casos-difíceis)
 - [Estrutura da pasta](#estrutura-da-pasta)
 - [Limitações e decisões](#limitações-e-decisões)
 - [Documentação detalhada](#documentação-detalhada)
@@ -28,7 +29,8 @@ e grava os resultados de operação em JSON.
 - Compilador C11: `gcc` (Linux Debian/Ubuntu/Mint) ou `gcc`/`clang` (macOS);
 - `make`;
 - `python3` apenas para a suíte de testes das operações;
-- nenhuma biblioteca externa: só a libc/POSIX (`getcwd`, `access`, `unistd.h`).
+- nenhuma biblioteca externa: só a libc/POSIX (`getcwd`, `access`, `unistd.h`);
+- Docker não é necessário para compilar, rodar ou testar.
 
 ```bash
 make
@@ -119,6 +121,9 @@ make run automatos/srs_a1_a2.json palavras.txt
 
 # exportar os AFs atuais em TXT (sem transformação)
 ./src/automatos -e automatos/srs_a1_a2.json exportado.txt
+
+# carregar/testar e continuar no menu
+./src/automatos --menu automatos/srs_a1.json palavras.txt
 ```
 
 Se a saída for omitida, o resultado vai para `resultado.json`. A opção `-e`
@@ -353,7 +358,8 @@ A camada de operações compara a **linguagem** do autômato resultante com a
 esperada para todas as palavras até um limite, além de determinismo,
 completude, alcançabilidade e schema JSON; quando há autômato de referência,
 a camada dos antigos verifica **isomorfismo**. Os extras cobrem a opção 5
-(terminal/TXT), a exportação TXT e o campo `descricao`. Há ainda casos-limite:
+(terminal/TXT), a exportação TXT, o campo `descricao` e o modo `--menu`. Há
+ainda casos-limite:
 AFD sem finais (linguagem vazia), autômato sem transições, JSON inteiro em uma
 linha, quebras/indentação estranhas e erros controlados de operação.
 
@@ -404,11 +410,15 @@ O estudo de explosão algorítmica (NFA→AFD, produto e minimização) está em
 │   ├── simulador.c/.h         teste de palavras
 │   ├── conversores.c/.h       operações 1–9
 │   └── main.c                 menu, CLI, cadeia, opção 5, exportação
+├── casos_dificeis/            estudo de explosão algorítmica
+│   ├── RELATORIO.md
+│   ├── gerar_e_medir.py
+│   └── nfa_*.json, prod_*.json, min_*.json
 └── tests/
     ├── testar_leitor.c        harness do parser (ok/ok2/erro)
     ├── test_srs.py            operações, cadeia, menu, vírgulas e usuário
     ├── test_ano_passado.py    autômatos antigos convertidos
-    ├── test_c_extras.py       opção 5 + exportação + descrição
+    ├── test_c_extras.py       opção 5 + exportação + descrição + --menu
     ├── run_tests.sh
     ├── casos/                 fixtures do formato plano/legado
     ├── casos_srs/             fixtures do SRS
@@ -441,4 +451,5 @@ O estudo de explosão algorítmica (NFA→AFD, produto e minimização) está em
 - [Algoritmos](docs/ALGORITMOS.md) — passo a passo, complexidade e argumentos
   de corretude.
 - [Testes](docs/TESTES.md) — todos os casos, fixtures, contagens e ambientes.
+- [Casos difíceis](casos_dificeis/RELATORIO.md) — explosão NFA→AFD, produto e minimização.
 - [SRS](docs/SRS_TRABALHO_LFA_v1.0.md) — requisitos atualizados para C.

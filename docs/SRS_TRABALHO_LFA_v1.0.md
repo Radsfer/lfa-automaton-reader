@@ -125,7 +125,7 @@ Estudantes e avaliador da disciplina, com conhecimento de teoria de autômatos e
 Alocação por módulo C; a suíte de testes automatizados cobre o comportamento esperado (TBD-007). Nenhum requisito adiado para versões futuras.
 
 ### 2.7 Requisitos Especificados (Specified Requirements)
-Os requisitos estão na seção 3 e em fichas individuais na pasta `requisitos/`, com identificação única `REQ-[CATEGORIA]-[NNN]`.
+Os requisitos estão na seção 3 e na ficha individual `docs/REQ-FUNC-001.md`; a identificação única é `REQ-[CATEGORIA]-[NNN]`.
 
 ---
 
