@@ -210,7 +210,7 @@ Formato de entrada e saída conforme [REF-001] (REQ-FUNC-001 e REQ-FUNC-012). Pr
 | REQ-FUNC-014 | Teste, Inspeção / Revisão | o arquivo exportado é TXT e contém `AUTOMATO 1`/`AUTOMATO 2` quando há dois AFs e uma seção quando há um; lista os cinco campos |
 | REQ-FUNC-015 | Teste | um autômato com `descricao` carrega e opera normalmente; o resultado (console/TXT) imprime o texto e a exportação TXT o preserva; o JSON de operação mantém os cinco campos |
 | REQ-DES-001 | Inspeção / Revisão | as operações do trabalho são executadas por um programa C |
-| REQ-DES-002 | Inspeção / Revisão, Teste | a suíte de testes automatizados passa (223/223 no C) |
+| REQ-DES-002 | Inspeção / Revisão, Teste | a suíte de testes automatizados passa (226/226 no C) |
 | REQ-CONF-001 | Inspeção / Revisão | a submissão ocorre em até 19/11/2026 |
 
 Autômato de referência para os testes: A1 do quadro. Ele aceita as palavras terminadas em "a" ou em "ab".

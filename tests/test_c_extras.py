@@ -189,6 +189,18 @@ def testar_casos_limite(tmp):
           r.returncode != 0 and "automato2" in (r.stdout + r.stderr),
           r.stdout + r.stderr)
 
+def testar_menu_preload(tmp):
+    palavras = tmp / "palavras_preload.txt"
+    palavras.write_text("λ\na\nab\nb\n", encoding="utf-8")
+    r = rodar(["--menu", str(ENTRADA), str(palavras)], entrada="0\n")
+    check("--menu: carrega e testa TXT", r.returncode == 0,
+          r.stdout + r.stderr)
+    check("--menu: mostra palavra vazia como λ",
+          "1: 'λ' -> REJEITA" in r.stdout, r.stdout)
+    check("--menu: entra no menu depois do teste",
+          "Escolha uma opção:" in r.stdout, r.stdout)
+
+
 def main():
     print("== Opção 5: terminal e arquivo TXT (específico do C) ==")
     with tempfile.TemporaryDirectory() as d:
@@ -199,6 +211,7 @@ def main():
         testar_exportacao(tmp)
         testar_descricao(tmp)
         testar_casos_limite(tmp)
+        testar_menu_preload(tmp)
     print()
     if falhas == 0:
         print(f"Todos os {total} testes extras do C passaram.")

@@ -1,3 +1,10 @@
+# make run [entrada.json] [palavras.txt]
+RUN_ARGS := $(wordlist 2,$(words $(MAKECMDGOALS)),$(MAKECMDGOALS))
+ifeq ($(firstword $(MAKECMDGOALS)),run)
+%:
+	@:
+endif
+
 ifeq ($(origin CC),default)
 CC := gcc
 endif
@@ -18,6 +25,13 @@ $(BIN): $(OBJ)
 test: $(BIN)
 	./tests/run_tests.sh
 
+run: $(BIN)
+	@if [ -n "$(RUN_ARGS)" ]; then \
+		./src/automatos --menu $(RUN_ARGS); \
+	else \
+		./src/automatos; \
+	fi
+
 asan:
 	$(CC) $(CFLAGS) -fsanitize=address,undefined -g -O1 -Isrc \
 		$(SRC) -o src/automatos_asan
@@ -26,4 +40,4 @@ clean:
 	rm -f $(OBJ) $(BIN) src/automatos_asan tests/testar_leitor
 	rm -rf src/automatos_asan.dSYM tests/__pycache__ __pycache__
 
-.PHONY: all test asan clean
+.PHONY: all test run asan clean

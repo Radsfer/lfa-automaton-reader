@@ -18,18 +18,18 @@ O alvo `make test`:
 4. roda `tests/test_srs.py` (107 verificações) com `AUTOMATOS_BIN` apontando
    para o binário C;
 5. roda `tests/test_ano_passado.py` (42 verificações) com os fixtures locais;
-6. roda `tests/test_c_extras.py` (35 verificações).
+6. roda `tests/test_c_extras.py` (38 verificações).
 
 Resultado esperado:
 
 ```text
 Todos os 107 testes passaram.
 Todos os 42 testes passaram.
-Todos os 35 testes extras do C passaram.
+Todos os 38 testes extras do C passaram.
 Testes de leitura: 39/39 OK.
 ```
 
-Total: **39 + 107 + 42 + 35 = 223**.
+Total: **39 + 107 + 42 + 38 = 226**.
 
 ## 2. Camada 1 — parser (`testar_leitor.c`)
 
@@ -153,7 +153,7 @@ arquivo antigo listava só `q1`, mas `q2 --λ--> q1`; pelo fecho, `q2` também �
 final. A linguagem é igual e o teste aceita o conjunto esperado como
 subconjunto.
 
-## 5. Camada 4 — extras do C (`test_c_extras.py`, 35)
+## 5. Camada 4 — extras do C (`test_c_extras.py`, 38)
 
 ### 5.1 Opção 5 — terminal/TXT (13)
 
@@ -188,15 +188,21 @@ subconjunto.
 - operação 3 em AFN-λ: erro controlado;
 - operação 6 sem `automato2`: erro citando `automato2`.
 
+### 5.5 `--menu` / `make run` (3)
+
+- `--menu entrada.json palavras.txt` carrega e testa o TXT;
+- a palavra vazia aparece como `λ`;
+- depois do teste, entra no menu (`Escolha uma opção:`).
+
 ## 6. Ambientes e resultados
 
 | Ambiente | Resultado |
 |---|---|
-| macOS — build normal | 223/223 |
-| macOS — ASan + UBSan | 223/223, sem erros/leaks |
-| Debian 12 + gcc | 223/223 |
-| Ubuntu 24.04 + gcc | 223/223 |
-| Linux Mint 22.1 + gcc | 223/223 |
+| macOS — build normal | 226/226 |
+| macOS — ASan + UBSan | 226/226, sem erros/leaks |
+| Debian 12 + gcc | 226/226 |
+| Ubuntu 24.04 + gcc | 226/226 |
+| Linux Mint 22.1 + gcc | 226/226 |
 
 Comandos:
 

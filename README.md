@@ -77,6 +77,29 @@ E - Exportar AF(s) em TXT
 Cada operação de transformação grava `resultado.json`, mostra o autômato e
 passa a usá-lo como autômato atual, permitindo encadear operações.
 
+### Atalho `make run`
+
+```bash
+make run
+make run automatos/srs_a1.json
+make run automatos/srs_a1.json palavras.txt
+```
+
+- `make run` sem argumentos abre o menu e pede o JSON;
+- `make run entrada.json` carrega o JSON e entra no menu já com ele;
+- `make run entrada.json palavras.txt` carrega, testa o TXT e **continua no
+  menu** com o autômato atual.
+
+O último é o fluxo para converter/exportar depois do teste: ele não encerra
+depois das palavras. O `make run` usa internamente `--menu`.
+
+Para dois autômatos no mesmo JSON, o fluxo fica:
+
+```bash
+make run automatos/srs_a1_a2.json palavras.txt
+# no menu: 6 (união), 5 (testar), 1 (resultado), depois E para TXT
+```
+
 ### Linha de comando
 
 ```bash
@@ -127,9 +150,39 @@ No menu, a opção `5` pergunta:
 2 - Ler de arquivo TXT (use λ para a palavra vazia)
 ```
 
-Linhas vazias são ignoradas; `λ` ou `<vazio>` testa a palavra vazia; o número
-exibido no modo TXT é o da linha física. A palavra é lida caractere a
-caractere (símbolos de um caractere).
+### Estrutura do TXT de palavras
+
+É um arquivo de texto simples, **uma palavra por linha**:
+
+```text
+λ
+a
+ab
+b
+bb
+aba
+```
+
+Regras:
+
+- uma palavra por linha, sem cabeçalho, sem JSON e sem aspas;
+- linha vazia é ignorada;
+- `λ` ou `<vazio>` representa a palavra vazia;
+- `ε` não é mais marcador de palavra vazia (só é alias de transição λ na
+  entrada do autômato);
+- espaços no início/fim de cada linha são removidos;
+- a vírgula é um caractere normal da palavra, não separador;
+- BOM UTF-8 da primeira linha é removido; UTF-16/32 é recusado;
+- o número mostrado é a linha física do arquivo;
+- a palavra é lida caractere a caractere (símbolos de um caractere).
+
+Exemplo de saída:
+
+```text
+1: 'λ' -> REJEITA
+2: 'a' -> ACEITA
+3: 'ab' -> ACEITA
+```
 
 ## Formato de entrada
 
@@ -293,8 +346,8 @@ A suíte é independente e usa os fixtures locais:
 | Parser (`testar_leitor.c`) | **39** casos |
 | Operações (`test_srs.py`) | **107** |
 | Autômatos do ano passado (`test_ano_passado.py`) | **42** |
-| Extras do C (`test_c_extras.py`) | **35** |
-| **Total** | **223** |
+| Extras do C (`test_c_extras.py`) | **38** |
+| **Total** | **226** |
 
 A camada de operações compara a **linguagem** do autômato resultante com a
 esperada para todas as palavras até um limite, além de determinismo,
@@ -309,7 +362,7 @@ Resultado esperado:
 ```text
 Todos os 107 testes passaram.
 Todos os 42 testes passaram.
-Todos os 35 testes extras do C passaram.
+Todos os 38 testes extras do C passaram.
 Testes de leitura: 39/39 OK.
 ```
 

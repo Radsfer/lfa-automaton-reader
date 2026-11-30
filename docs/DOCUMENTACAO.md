@@ -248,8 +248,10 @@ em [ALGORITMOS.md](ALGORITMOS.md).
   caractere do alfabeto; retorna a lista de símbolos inválidos.
 
 A palavra vazia é representada por string vazia; o CLI/menu aceitam `λ` ou
-`<vazio>`. A entrada do TXT ignora linhas vazias, remove BOM UTF-8 e recusa
-UTF-16/32, como o leitor JSON.
+`<vazio>`. O TXT tem uma palavra por linha, ignora linhas vazias, remove BOM
+UTF-8 e recusa UTF-16/32. `ε` é apenas alias de transição lambda na entrada;
+não é marcador de palavra vazia. A vírgula é caractere literal, não separador;
+o número exibido é a linha física.
 
 ## 7. Gravação e exportação
 
@@ -324,6 +326,7 @@ grava `resultado.json`, mostra o autômato e atualiza o atual.
 
 ```text
 automatos                          menu interativo
+automatos --menu <entrada> [palavras.txt]
 automatos <1..9> <entrada> [saida]  uma operação
 automatos 5 <entrada> <palavras> [1|2]
 automatos 5 <entrada> <arquivo.txt> [1|2]
@@ -331,6 +334,9 @@ automatos 5 <entrada> @arquivo.txt [1|2]
 automatos -c <entrada> "<ops>" [saida]
 automatos -e <entrada> [saida]
 ```
+
+`--menu` carrega o JSON, testa o TXT opcional e mantém o loop do menu. O
+atalho `make run <entrada> [palavras.txt]` usa esse modo.
 
 - o resultado de operação vai para `saida` ou `resultado.json`;
 - a exportação `-e` vai para `saida` ou `af_exportado.txt` (TXT);
@@ -395,7 +401,7 @@ das mensagens.
 | REQ-FUNC-014 (exportar AFs em TXT) | `salvar_automata_txt`, `E`, `-e` | `test_c_extras.py` exportação TXT |
 | REQ-FUNC-015 (`descricao`) | parser + `Automaton.description` + `automaton_print` + TXT | `descricao.json`, `test_c_extras.py` |
 | REQ-DES-001 (C) | todo o projeto | build/testes |
-| REQ-DES-002 (suíte de testes) | testes automatizados do projeto | 223 verificações do C |
+| REQ-DES-002 (suíte de testes) | testes automatizados do projeto | 226 verificações do C |
 | REQ-CONF-001 (prazo) | — | entrega |
 
 ## 12. Limitações e decisões

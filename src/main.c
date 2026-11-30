@@ -562,7 +562,8 @@ static bool carregar_no_menu(Automaton *a1, Automaton *a2, bool *tem_a2) {
 /* menu                                                               */
 /* ------------------------------------------------------------------ */
 
-static void menu_principal(void) {
+static void menu_principal(const char *entrada_inicial,
+                           const char *palavras_iniciais) {
     Automaton a1, a2;
     bool tem_a2 = false, carregado = false;
     bool continuar = true;
@@ -575,8 +576,41 @@ static void menu_principal(void) {
     printf("\n=========================\n");
     printf(" Trabalho de LFA - Autômatos\n");
     printf("=========================\n");
-    printf("Carregue o autômato inicial.\n");
-    carregado = carregar_no_menu(&a1, &a2, &tem_a2);
+
+    if (entrada_inicial && *entrada_inicial) {
+        char *caminho = resolver_caminho(entrada_inicial, DEFAULT_JSON_PATH,
+                                         "automatos", g_argv0);
+        Automaton t1, t2;
+        bool t2tem;
+        char erro[1024];
+
+        if (!carregar_arquivo_json(caminho, &t1, &t2, &t2tem,
+                                   erro, sizeof(erro))) {
+            printf("Erro ao carregar JSON: %s\n", erro);
+            free(caminho);
+            automaton_free(&a1);
+            automaton_free(&a2);
+            exit(1);
+        }
+        automaton_move(&a1, &t1);
+        automaton_move(&a2, &t2);
+        tem_a2 = t2tem;
+        carregado = true;
+        printf("Carregado: %zu estados, %zu símbolos\n",
+               a1.states.count, a1.alphabet.count);
+        if (tem_a2)
+            printf("automato2 carregado: %zu estados\n", a2.states.count);
+        free(caminho);
+
+        if (palavras_iniciais && *palavras_iniciais) {
+            char *arq = resolver_caminho(palavras_iniciais, "", "", g_argv0);
+            testar_palavras_arquivo(&a1, arq);
+            free(arq);
+        }
+    } else {
+        printf("Carregue o autômato inicial.\n");
+        carregado = carregar_no_menu(&a1, &a2, &tem_a2);
+    }
 
     while (continuar) {
         printf("\n=========================\n");
@@ -603,7 +637,7 @@ static void menu_principal(void) {
         printf("L - Ler/recarregar autômato do JSON\n");
         printf("V - Ver autômato atual\n");
         printf("S - Salvar autômato atual em JSON\n");
-        printf("E - Exportar AF(s) em JSON\n");
+        printf("E - Exportar AF(s) em TXT\n");
         printf("\n");
         printf("Escolha uma opção: ");
         fflush(stdout);
@@ -716,6 +750,20 @@ static void menu_principal(void) {
     automaton_free(&a2);
 }
 
+static void mostrar_uso(void);
+
+static bool executar_menu_cli(int argc, char **argv) {
+    if (argc < 2 ||
+        (strcmp(argv[1], "--menu") != 0 && strcmp(argv[1], "-m") != 0))
+        return false;
+    if (argc < 3) {
+        mostrar_uso();
+        exit(1);
+    }
+    menu_principal(argv[2], (argc >= 4) ? argv[3] : NULL);
+    exit(0);
+}
+
 /* ------------------------------------------------------------------ */
 /* CLI                                                                */
 /* ------------------------------------------------------------------ */
@@ -727,6 +775,7 @@ static void mostrar_uso(void) {
     printf("  automatos 5 <entrada.json> \"<palavra1,palavra2,...>\" [1|2]\n");
     printf("  automatos 5 <entrada.json> @palavras.txt [1|2]\n");
     printf("  automatos 5 <entrada.json> palavras.txt [1|2]\n");
+    printf("  automatos --menu <entrada.json> [palavras.txt]\n");
     printf("  automatos -c <entrada.json> \"<op1,op2,...>\" [saida.json]\n");
     printf("  automatos -e <entrada.json> [saida.txt]\n");
     printf("\n");
@@ -740,6 +789,8 @@ static void mostrar_uso(void) {
     printf("  autômato (1-4 e 6-9; a operação 5 não entra na cadeia).\n");
     printf("  no modo -e, exporta o(s) AF(s) atuais em TXT; se houver automato2,\n");
     printf("  grava as duas seções AUTOMATO 1/2, senão grava uma seção.\n");
+    printf("  no modo --menu, carrega o JSON, testa o TXT opcional e entra no menu;\n");
+    printf("  use make run <entrada.json> [palavras.txt] para esse fluxo.\n");
 }
 
 static bool carregar_cli(const char *entrada, Automaton *a1, Automaton *a2,
@@ -968,6 +1019,8 @@ int main(int argc, char **argv) {
     if (argc > 0 && argv[0])
         g_argv0 = argv[0];
 
+    if (executar_menu_cli(argc, argv))
+        return 0;
     if (executar_export(argc, argv))
         return 0;
     if (executar_cadeia(argc, argv))
@@ -980,6 +1033,6 @@ int main(int argc, char **argv) {
         return 1;
     }
 
-    menu_principal();
+    menu_principal(NULL, NULL);
     return 0;
 }
