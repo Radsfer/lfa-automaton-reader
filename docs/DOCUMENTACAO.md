@@ -274,15 +274,16 @@ formato é o mesmo do SRS e é aceito de volta pelo parser.
 
 ### 7.2 Exportação de AF(s) em TXT
 
-`salvar_automata_txt` é usado por `E` no menu e `-e` no CLI, e
-`salvar_automato_txt` é usado quando o caminho de uma operação termina em
-`.txt`:
+`salvar_automata_txt` é usado por `-e` no CLI, `salvar_automato_txt` é usado
+quando o caminho de uma operação termina em `.txt`, e
+`salvar_originais_resultado_txt` é usado pela opção “originais + resultado” do
+menu:
 
 - **um autômato**: uma seção com `Alfabeto`, `Estados`, `Estados Iniciais`,
   `Estados Finais`, `Transições` e `Descrição` (se houver);
-- **dois autômatos**: com a opção “ambos”, seções `AUTOMATO 1` e
-  `AUTOMATO 2`, cada uma com sua descrição e seus campos; com a opção
-  “somente atual”, uma seção.
+- **dois autômatos**: com “somente atual”, uma seção; com “originais +
+  resultado”, as seções `AUTOMATO 1 — original`, `AUTOMATO 2 — original` e
+  `RESULTADO — automato1 atual`.
 
 O TXT é legível e inclui a descrição; é o formato de “voltar o input”. O
 parser do programa lê JSON, não TXT. Para um resultado JSON, use `S` ou um
@@ -294,8 +295,8 @@ caminho `.json`.
   `resultado.json`, no formato de resultado (sem `descricao`);
 - `E` (“Exportar AF(s)”) grava os AFs atuais em TXT no caminho
   informado. Com dois autômatos, pergunta se exporta somente o atual
-  (resultado), ambos ou os originais + resultado; “ambos” cria as seções
-  `AUTOMATO 1` e `AUTOMATO 2`; “originais + resultado” cria também
+  (resultado) ou os originais + resultado; a segunda opção cria as seções
+  `AUTOMATO 1 — original`, `AUTOMATO 2 — original` e
   `RESULTADO — automato1 atual`.
 
 ## 8. Interfaces

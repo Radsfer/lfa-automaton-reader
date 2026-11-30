@@ -167,7 +167,7 @@ subconjunto.
 - `-e` com dois AFs: executa e grava TXT com `AUTOMATO 1` e `AUTOMATO 2`;
 - `-e` com um AF: grava uma seção;
 - menu `E`: grava somente o resultante quando escolhido `1`;
-- menu `E`: opção `3` grava originais + resultado.
+- menu `E`: opção `2` grava originais + resultado.
 
 ### 5.3 `descricao` (5)
 

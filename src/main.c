@@ -715,16 +715,15 @@ static void menu_principal(const char *entrada_inicial,
             } else {
                 char *caminho;
                 bool e;
-                int escolha_export = tem_a2 ? 2 : 1;
+                int escolha_export = 1;
 
-                if (tem_a2) {
+                if (tem_a2 && tem_originais) {
                     char *modo;
                     bool e2;
+                    escolha_export = 2;
                     printf("Exportar:\n");
                     printf("1 - Somente o autômato atual (resultado)\n");
-                    printf("2 - Ambos (automato1/resultado + automato2) [2]\n");
-                    if (tem_originais)
-                        printf("3 - Originais + resultado (automato1 original + automato2 original + resultado atual)\n");
+                    printf("2 - Originais + resultado (automato1 original + automato2 original + resultado atual) [2]\n");
                     printf("Escolha [2]: ");
                     fflush(stdout);
                     modo = read_line(stdin, &e2);
@@ -732,8 +731,6 @@ static void menu_principal(const char *entrada_inicial,
                         trim_inplace(modo);
                         if (strcmp(modo, "1") == 0)
                             escolha_export = 1;
-                        else if (strcmp(modo, "3") == 0 && tem_originais)
-                            escolha_export = 3;
                         free(modo);
                     }
                 }
@@ -747,11 +744,10 @@ static void menu_principal(const char *entrada_inicial,
                         free(caminho);
                         caminho = xstrdup("af_exportado.txt");
                     }
-                    if (escolha_export == 3)
+                    if (escolha_export == 2)
                         exportar_originais_resultado(&orig1, &orig2, &a1, caminho);
                     else
-                        exportar_afs(&a1, escolha_export == 2 ? &a2 : NULL,
-                                     escolha_export == 2, caminho);
+                        exportar_afs(&a1, NULL, false, caminho);
                     free(caminho);
                 }
             }

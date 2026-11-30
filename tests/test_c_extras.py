@@ -114,7 +114,7 @@ def testar_exportacao(tmp):
               txt[:300])
 
     originais = tmp / "export_originais_resultado.txt"
-    entrada_originais = (f"{ENTRADA_BIN}\nE\n3\n{originais}\n0\n")
+    entrada_originais = (f"{ENTRADA_BIN}\nE\n2\n{originais}\n0\n")
     r = rodar([], entrada_originais)
     ok3 = r.returncode == 0 and originais.exists()
     if ok3:

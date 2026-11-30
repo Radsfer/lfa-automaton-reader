@@ -163,7 +163,7 @@ Os requisitos estão na seção 3 e em fichas individuais em `docs/requisitos/`;
 | REQ-FUNC-011 | O sistema deve gerar um AFD que reconheça o complemento da linguagem de um AFD, completando-o previamente com estado de erro quando houver transições ausentes e invertendo os estados finais. |
 | REQ-FUNC-012 | O sistema deve gravar o autômato resultante de cada operação em JSON com os mesmos campos do formato de entrada ou, quando o caminho de saída terminar em `.txt`, em TXT legível com os mesmos dados. |
 | REQ-FUNC-013 | O sistema deve encerrar com mensagem de erro que cite "automato2" quando a operação de união, interseção ou subtração for solicitada e "automato2" estiver ausente. |
-| REQ-FUNC-014 | O sistema deve permitir exportar o(s) AF(s) atual(is) sem transformação para TXT. Quando houver `automato2`, o menu deve permitir escolher entre somente o autômato atual (resultado), ambos ou os originais + resultado; “ambos” gera as seções `AUTOMATO 1` e `AUTOMATO 2`, “somente atual” gera uma seção e “originais + resultado” gera também `RESULTADO — automato1 atual`. O TXT deve listar alfabeto, estados, iniciais, finais e transições. |
+| REQ-FUNC-014 | O sistema deve permitir exportar o(s) AF(s) atual(is) sem transformação para TXT. Quando houver `automato2`, o menu deve permitir escolher entre somente o autômato atual (resultado) ou os originais + resultado; “somente atual” gera uma seção, e “originais + resultado” gera as seções `AUTOMATO 1 — original`, `AUTOMATO 2 — original` e `RESULTADO — automato1 atual`. O TXT deve listar alfabeto, estados, iniciais, finais e transições. |
 | REQ-FUNC-015 | O sistema deve reconhecer e ler o campo opcional `descricao` (string) de cada autômato de entrada, sem usá-lo na semântica das operações, imprimi-lo no resultado (console e TXT) e preservá-lo na exportação TXT (REQ-FUNC-014). O JSON de operação continua com os cinco campos do SRS. |
 
 Sequência de operações: validar (FUNC-002) antes de qualquer operação; conversão completa AFN com múltiplos iniciais → AFN-lambda → AFN → AFD (FUNC-003 a FUNC-005). Respostas a situações anormais: FUNC-002 e FUNC-013.
@@ -211,7 +211,7 @@ Formato de entrada e saída conforme [REF-001] (REQ-FUNC-001 e REQ-FUNC-012). Pr
 | REQ-FUNC-011 | Teste | uma palavra de {a,b}* é aceita pelo resultado se, e somente se, for rejeitada por L1 |
 | REQ-FUNC-012 | Teste, Inspeção / Revisão | o arquivo contém "alfabeto", "estados", "estados_finais", "estados_iniciais" e "transicoes" em JSON válido ou, no caminho `.txt`, os mesmos dados em TXT legível |
 | REQ-FUNC-013 | Teste | o sistema exibe erro citando "automato2" e não gera resultado |
-| REQ-FUNC-014 | Teste, Inspeção / Revisão | o arquivo exportado é TXT; com dois AFs, “ambos” contém `AUTOMATO 1`/`AUTOMATO 2`, “somente atual” contém uma seção e “originais + resultado” contém as três seções; com um AF, uma seção; lista os cinco campos |
+| REQ-FUNC-014 | Teste, Inspeção / Revisão | o arquivo exportado é TXT; com dois AFs, “somente atual” contém uma seção e “originais + resultado” contém as três seções; com um AF, uma seção; lista os cinco campos |
 | REQ-FUNC-015 | Teste | um autômato com `descricao` carrega e opera normalmente; o resultado (console/TXT) imprime o texto e a exportação TXT o preserva; o JSON de operação mantém os cinco campos |
 | REQ-DES-001 | Inspeção / Revisão | as operações do trabalho são executadas por um programa C |
 | REQ-DES-002 | Inspeção / Revisão, Teste | a suíte de testes automatizados passa (227/227 no C) |
