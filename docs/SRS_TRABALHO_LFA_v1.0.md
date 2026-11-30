@@ -28,7 +28,7 @@ Este documento especifica os requisitos do sistema de manipulação de autômato
 ### 1.2 Escopo (Scope)
 - **a)** Produto: Manipulador de Autômatos Finitos (nome provisório);
 - **b)** O produto lerá um ou dois autômatos em JSON e executará as 9 operações do trabalho: conversão de AFN com múltiplos estados iniciais para AFN-lambda, AFN-lambda para AFN, AFN para AFD, minimização de AFD, teste de palavras, união, interseção, subtração e complemento;
-- **c)** Objetivo: atender ao trabalho da disciplina, com entrega em 19/11/2026, usando C (puro) como linguagem extra;
+- **c)** Objetivo: atender ao trabalho da disciplina, com entrega em 29/11/2026 às 23h59, usando C (puro) como linguagem de implementação;
 - **d)** Não há especificação de nível superior além do enunciado no quadro.
 
 ### 1.3 Referências (References)
@@ -117,7 +117,7 @@ Estudantes e avaliador da disciplina, com conhecimento de teoria de autômatos e
 
 ### 2.4 Limitações (Limitations)
 - Linguagem de implementação: C (puro, C11), sem bibliotecas externas (REQ-DES-001);
-- Prazo: 19/11/2026 (REQ-CONF-001);
+- Prazo: 29/11/2026 às 23h59 (REQ-CONF-001);
 - A implementação C deve ser acompanhada de uma suíte de testes automatizados que valide o parser, as operações e os casos-limite (REQ-DES-002).
 
 ### 2.5 Suposições e Dependências (Assumptions and Dependencies)
@@ -183,7 +183,7 @@ Não aplicável.
 |----|-----------|
 | REQ-DES-001 | O sistema deve ser implementado em C (C11), sem bibliotecas externas. |
 | REQ-DES-002 | O sistema deve ser acompanhado de uma suíte de testes automatizados que valide o parser, as operações e os casos-limite. |
-| REQ-CONF-001 | O sistema e a documentação devem ser entregues até 19/11/2026. |
+| REQ-CONF-001 | O sistema e a documentação devem ser entregues até 29/11/2026 às 23h59. |
 
 ### 3.7 Conformidade com Padrões
 Formato de entrada e saída conforme [REF-001] (REQ-FUNC-001 e REQ-FUNC-012). Prazo em REQ-CONF-001.
@@ -215,7 +215,7 @@ Formato de entrada e saída conforme [REF-001] (REQ-FUNC-001 e REQ-FUNC-012). Pr
 | REQ-FUNC-015 | Teste | um autômato com `descricao` carrega e opera normalmente; o resultado (console/TXT) imprime o texto e a exportação TXT o preserva; o JSON de operação mantém os cinco campos |
 | REQ-DES-001 | Inspeção / Revisão | as operações do trabalho são executadas por um programa C |
 | REQ-DES-002 | Inspeção / Revisão, Teste | a suíte de testes automatizados passa (226/226 no C) |
-| REQ-CONF-001 | Inspeção / Revisão | a submissão ocorre em até 19/11/2026 |
+| REQ-CONF-001 | Inspeção / Revisão | a submissão ocorre em até 29/11/2026 às 23h59 |
 
 Autômato de referência para os testes: A1 do quadro. Ele aceita as palavras terminadas em "a" ou em "ab".
 

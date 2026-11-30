@@ -21,7 +21,7 @@
 ## Descrição
 
 ### Texto do Requisito
-> O sistema e a documentação devem ser entregues até 19/11/2026.
+> O sistema e a documentação devem ser entregues até 29/11/2026 às 23h59.
 
 ### Condições de Aplicação
 - A entrega é submetida no prazo definido pela disciplina.
@@ -60,13 +60,13 @@ Funcionalidade: Prazo de entrega
   Cenário: Submissão da entrega
     Dado o sistema e a documentação finalizados
     Quando a entrega é submetida
-    Então a submissão ocorre até 19/11/2026
+    Então a submissão ocorre até 29/11/2026 às 23h59
 ```
 
 ### Casos de Teste Associados
 | ID do Teste | Descrição | Resultado Esperado |
 |-------------|-----------|--------------------|
-| TEST-CONF-001 | Conferência da data de submissão | A submissão ocorre em até 19/11/2026. |
+| TEST-CONF-001 | Conferência da data de submissão | A submissão ocorre em até 29/11/2026 às 23h59. |
 
 ---
 
